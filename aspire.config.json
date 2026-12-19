@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "BudgetCalculator.AppHost/BudgetCalculator.AppHost.csproj"
+  }
+}

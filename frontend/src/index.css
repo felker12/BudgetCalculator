@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@layer base {
+    /* Option A: Using @apply with a utility class */
+    body {
+        @apply text-white;
+    }
+
+    /* Option B: Using native CSS variables (Tailwind v4+) */
+    /*h1 {
+        color: var(--color-blue-600);
+    }*/
+}

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="BudgetCalculator.AppHost/BudgetCalculator.AppHost.csproj" />
+  <Project Path="BudgetCalculator.Server/BudgetCalculator.Server.csproj" />
+  <Project Path="frontend/frontend.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

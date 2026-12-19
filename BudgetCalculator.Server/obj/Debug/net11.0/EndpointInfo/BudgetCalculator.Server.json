@@ -1,0 +1,59 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "title": "BudgetCalculator.Server | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://localhost:19973"
+    },
+    {
+      "url": "http://localhost:19972"
+    }
+  ],
+  "paths": {
+    "/api/add-user": {
+      "post": {
+        "tags": [
+          "BudgetCalculator.Server"
+        ],
+        "operationId": "AddUser",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/add-expense": {
+      "post": {
+        "tags": [
+          "BudgetCalculator.Server"
+        ],
+        "operationId": "AddExpense",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "BudgetCalculator.Server"
+    }
+  ]
+}
