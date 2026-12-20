@@ -2,6 +2,13 @@ using BudgetCalculator.Server;
 using BudgetCalculator.Server.Commands;
 using BudgetCalculator.Server.Data.Converter;
 using BudgetCalculator.Server.Data.Records;
+using BudgetCalculator.Server.Security;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics;
+using System.Security.Claims;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,9 +17,41 @@ builder.AddServiceDefaults();
 
 // Add services to the container.
 builder.Services.AddProblemDetails();
+//builder.Services.AddOutputCache();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+//Configure JWT authentication
+var jwtKey = builder.Configuration["Jwt:Key"];
+var key = Encoding.UTF8.GetBytes(jwtKey!);
+
+//Set up authentication with JWT Bearer tokens
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateIssuerSigningKey = true,
+        ValidateLifetime = true,
+
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(key)
+    };
+});
+
+//Add authorization services
+builder.Services.AddAuthorization();
+
+builder.Services.AddScoped<PasswordService>();
+builder.Services.AddScoped<JwtService>();
 
 var app = builder.Build();
 
@@ -24,11 +63,17 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+//app.UseOutputCache();
+
+//Enable authentication and authorization middleware
+app.UseAuthentication();
+app.UseAuthorization();
+
 var api = app.MapGroup("/api");
 
-api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env) =>
+api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, PasswordService ps) =>
 {
-    var user = UserRecordConvertor.Convert(data);
+    var user = UserRecordConvertor.Convert(data, ps);
 
     string fileLocation =
         Path.Combine(

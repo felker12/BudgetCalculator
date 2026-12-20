@@ -1,10 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "bpBP3jl/PDk=",
+  "dgSpecHash": "i+gXJjS/cRQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\kanth\\.nuget\\packages\\konscious.security.cryptography.argon2\\1.3.1\\konscious.security.cryptography.argon2.1.3.1.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\konscious.security.cryptography.blake2\\1.1.1\\konscious.security.cryptography.blake2.1.1.1.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\11.0.1\\microsoft.aspnetcore.authentication.jwtbearer.11.0.1.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0\\microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.extensions.ambientmetadata.application\\10.10.0\\microsoft.extensions.ambientmetadata.application.10.10.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.extensions.compliance.abstractions\\10.10.0\\microsoft.extensions.compliance.abstractions.10.10.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.extensions.dependencyinjection.autoactivation\\10.10.0\\microsoft.extensions.dependencyinjection.autoactivation.10.10.0.nupkg.sha512",
@@ -16,6 +20,12 @@
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.extensions.servicediscovery.abstractions\\10.10.0\\microsoft.extensions.servicediscovery.abstractions.10.10.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.extensions.telemetry\\10.10.0\\microsoft.extensions.telemetry.10.10.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.extensions.telemetry.abstractions\\10.10.0\\microsoft.extensions.telemetry.abstractions.10.10.0.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.19.2\\microsoft.identitymodel.abstractions.8.19.2.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.19.2\\microsoft.identitymodel.jsonwebtokens.8.19.2.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.identitymodel.logging\\8.19.2\\microsoft.identitymodel.logging.8.19.2.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.identitymodel.protocols\\8.19.2\\microsoft.identitymodel.protocols.8.19.2.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.identitymodel.protocols.openidconnect\\8.19.2\\microsoft.identitymodel.protocols.openidconnect.8.19.2.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.19.2\\microsoft.identitymodel.tokens.8.19.2.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\opentelemetry\\1.18.0\\opentelemetry.1.18.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\opentelemetry.api\\1.18.0\\opentelemetry.api.1.18.0.nupkg.sha512",
@@ -27,7 +37,21 @@
     "C:\\Users\\kanth\\.nuget\\packages\\opentelemetry.instrumentation.runtime\\1.18.0\\opentelemetry.instrumentation.runtime.1.18.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\polly.core\\8.4.2\\polly.core.8.4.2.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\polly.extensions\\8.4.2\\polly.extensions.8.4.2.nupkg.sha512",
-    "C:\\Users\\kanth\\.nuget\\packages\\polly.ratelimiting\\8.4.2\\polly.ratelimiting.8.4.2.nupkg.sha512"
+    "C:\\Users\\kanth\\.nuget\\packages\\polly.ratelimiting\\8.4.2\\polly.ratelimiting.8.4.2.nupkg.sha512",
+    "C:\\Users\\kanth\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.19.2\\system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    }
+  ]
 }

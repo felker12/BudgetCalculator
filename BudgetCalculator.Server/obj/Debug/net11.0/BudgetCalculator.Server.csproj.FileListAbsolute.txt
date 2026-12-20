@@ -135,3 +135,14 @@ C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculat
 C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\obj\Debug\net11.0\BudgetCalculator.Server.genruntimeconfig.cache
 C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\obj\Debug\net11.0\ref\BudgetCalculator.Server.dll
 C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\obj\Debug\net11.0\BudgetCalculator.Server.sourcelink.json
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Konscious.Security.Cryptography.Argon2.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Konscious.Security.Cryptography.Blake2.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll

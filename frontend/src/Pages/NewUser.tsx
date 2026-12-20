@@ -27,6 +27,7 @@ const NewUser = () => {
       FirstName: String(formData.get("firstName") ?? ""),
       LastName: String(formData.get("lastName") ?? ""),
       email: String(formData.get("email") ?? ""),
+      password: String(formData.get("password") ?? ""),
       YearlyIncome: Number(formData.get("income")),
       Expenses: [],
     };
@@ -45,12 +46,18 @@ const NewUser = () => {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <TextInput label="First Name" name="firstName" required />
           <TextInput label="Last Name" name="lastName" required />
-          <TextInput label="Email" name="email" type="email" required />
           <TextInput
             label="Income"
             name="income"
             type="number"
             step="1.00"
+            required
+          />
+          <TextInput label="Email" name="email" type="email" required />
+          <TextInput
+            label="Password"
+            name="password"
+            type="password"
             required
           />
           <button
