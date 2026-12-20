@@ -1,0 +1,10 @@
+﻿namespace BudgetCalculator.Server.Data.Records
+{
+    public sealed record UserRecord
+    {
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public float YearlyIncome { get; set; } = 0;
+    }
+}

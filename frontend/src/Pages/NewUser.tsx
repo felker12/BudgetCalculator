@@ -17,7 +17,7 @@ const createUser = async (url: string, payload: UserInfo): Promise<string> => {
   return response.text();
 };
 
-const AddUser = () => {
+const NewUser = () => {
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Handle form submission logic here
@@ -65,4 +65,4 @@ const AddUser = () => {
   );
 };
 
-export default AddUser;
+export default NewUser;

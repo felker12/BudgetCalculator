@@ -8,8 +8,8 @@ public class UserInfo : DataClass
     public float YearlyIncome { get; set; } = 0;
     public List<Expense> Expenses { get; set; } = [];
 
-    public float TotalMonthlyExpenseAmount => Expenses.Sum(e => e.Amount * e.MonthlyOccurrences);
-    public float RemainingMonthlyIncome => YearlyIncome / 12 - TotalMonthlyExpenseAmount;
+    //public float TotalMonthlyExpenseAmount => Expenses.Sum(e => e.Amount * e.MonthlyOccurrences);
+    //public float RemainingMonthlyIncome => YearlyIncome / 12 - TotalMonthlyExpenseAmount;
 
     public UserInfo(string firstName, string lastName, string email, float totalIncome, List<Expense> expenses)
     {

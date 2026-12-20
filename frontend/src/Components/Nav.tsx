@@ -1,15 +1,46 @@
-import { Links } from "../Constants/NavLinks.ts";
+import { Links, type LinkItem } from "../Constants/NavLinks.ts";
 import Link from "./Ui/Link.tsx";
+import { ChevronDown } from "lucide-react";
 
 const Nav = () => {
   return (
     <nav>
       <ul className="flex gap-4">
-        {Links.map((link) => (
-          <li key={link.path}>
-            <Link href={link.path}>{link.name}</Link>
-          </li>
-        ))}
+        {Links.map((link: LinkItem) => {
+          const hasChildren = Boolean(link.children?.length);
+
+          if (hasChildren) {
+            return (
+              <li key={link.name} className="relative group">
+                <button
+                  type="button"
+                  className="text-slate-500 hover:text-slate-300 font-medium transition-colors inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>{link.name}</span>
+                  <ChevronDown className="w-4 h-4 transition-transform duration-400 group-hover:rotate-180 group-focus-within:rotate-180" />
+                </button>
+
+                <ul
+                  className="absolute left-0 hidden group-hover:block 
+                  group-focus-within:block bg-slate-800 shadow-md
+                  rounded border min-w-37.5 z-10 border-slate-600"
+                >
+                  {link.children!.map((child) => (
+                    <li className="ml-2">
+                      <Link href={child.path}>{child.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          }
+
+          return (
+            <li key={link.name}>
+              <Link href={link.path}>{link.name}</Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

@@ -1,3 +1,8 @@
+using BudgetCalculator.Server;
+using BudgetCalculator.Server.Commands;
+using BudgetCalculator.Server.Data.Converter;
+using BudgetCalculator.Server.Data.Records;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add service defaults & Aspire client integrations.
@@ -21,13 +26,32 @@ if (app.Environment.IsDevelopment())
 
 var api = app.MapGroup("/api");
 
-api.MapPost("add-user", () =>
+api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env) =>
 {
-    Console.WriteLine("Api Reached");
+    var user = UserRecordConvertor.Convert(data);
+
+    string fileLocation =
+        Path.Combine(
+            env.ContentRootPath,
+            Constants.GetUserSaveLocation()
+        );
+
+    if(Directory.Exists(fileLocation) is false)
+    {
+        Directory.CreateDirectory(fileLocation);
+    }
+
+    string path =
+        Path.Combine(
+            fileLocation,
+            user.Id.ToString() + Constants.FileInfo.Json
+        );
+
+    AddUser.Create(user, path);
 })
 .WithName("AddUser");
 
-api.MapPost("add-expense", (Guid userId) =>
+api.MapPost("add-expense", async (Guid userId) =>
 {
 
 })

@@ -1,4 +1,16 @@
-export const Links = [
+export interface LinkItem {
+  name: string;
+  path?: string;
+  children?: LinkItem[];
+}
+
+export const Links: LinkItem[] = [
   { name: "Home", path: "/" },
-  { name: "Add User", path: "/add-user" },
+  {
+    name: "Users",
+    children: [
+      { name: "New User", path: "/new-user" },
+      { name: "Login", path: "/login" },
+    ],
+  },
 ];

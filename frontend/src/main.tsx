@@ -4,7 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import "./index.css";
 import Layout from "./Layout/Layout.tsx";
 import App from "./App.tsx";
-import AddUser from "./Pages/AddUser.tsx";
+import Login from "./Pages/Login.tsx";
+import NewUser from "./Pages/NewUser.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -12,7 +13,8 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<App />} />
-          <Route path="/add-user" element={<AddUser />} />
+          <Route path="/new-user" element={<NewUser />} />
+          <Route path="/login" element={<Login />} />
         </Route>
       </Routes>
     </BrowserRouter>
