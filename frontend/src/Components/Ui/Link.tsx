@@ -9,7 +9,7 @@ function Link({
   return (
     <a
       href={href}
-      className={`text-blue-600 hover:text-blue-800 hover:underline font-medium transition-colors ${className}`}
+      className={`text-slate-500 hover:text-slate-300 hover:underline font-medium transition-colors ${className}`}
       {...props}
     >
       {children}

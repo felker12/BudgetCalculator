@@ -23,7 +23,7 @@ var api = app.MapGroup("/api");
 
 api.MapPost("add-user", () =>
 {
-
+    Console.WriteLine("Api Reached");
 })
 .WithName("AddUser");
 
@@ -38,8 +38,3 @@ app.MapDefaultEndpoints();
 app.UseFileServer();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
