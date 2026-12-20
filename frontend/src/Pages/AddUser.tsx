@@ -1,6 +1,5 @@
 import TextInput from "../Components/Ui/TextInput.tsx";
 import { type UserInfo } from "../Data/UserInfo.ts";
-import { API } from "../Constants/NavLinks.ts";
 
 const createUser = async (url: string, payload: UserInfo): Promise<string> => {
   const response = await fetch(url, {
