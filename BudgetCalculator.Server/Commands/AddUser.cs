@@ -5,7 +5,6 @@ namespace BudgetCalculator.Server.Commands;
 
 public static class AddUser
 {
-
     public static void Create(UserInfo data, string saveLocation)
     {
         // Convert object to JSON string

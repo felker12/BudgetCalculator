@@ -1,5 +1,6 @@
 import TextInput from "../Components/Ui/TextInput.tsx";
 import { type UserInfo } from "../Data/UserInfo.ts";
+import { useNavigate } from "react-router";
 
 const createUser = async (url: string, payload: UserInfo): Promise<string> => {
   const response = await fetch(url, {
@@ -18,6 +19,7 @@ const createUser = async (url: string, payload: UserInfo): Promise<string> => {
 };
 
 const NewUser = () => {
+  const navigate = useNavigate();
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Handle form submission logic here
@@ -32,11 +34,11 @@ const NewUser = () => {
       Expenses: [],
     };
 
-    console.log(data);
-
     const result = await createUser("api/add-user", data);
 
-    console.log(result);
+    if (result) {
+      navigate("/login");
+    }
   };
 
   return (

@@ -1,5 +1,6 @@
 using BudgetCalculator.Server;
 using BudgetCalculator.Server.Commands;
+using BudgetCalculator.Server.Data;
 using BudgetCalculator.Server.Data.Converter;
 using BudgetCalculator.Server.Data.Records;
 using BudgetCalculator.Server.Security;
@@ -9,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics;
 using System.Security.Claims;
 using System.Text;
+using BudgetCalculator.Server.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +54,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<EmployeeRespository>();
 
 var app = builder.Build();
 
@@ -101,6 +104,27 @@ api.MapPost("add-expense", async (Guid userId) =>
 
 })
 .WithName("AddExpense");
+
+api.MapPost("check-login", (LoginRequest data, EmployeeRespository repo, JwtService jwtService) =>
+{
+    if (string.IsNullOrEmpty(data.Password))
+        return Results.BadRequest("Invalid input data.");
+
+    //Check login credentials against the database
+    LoginResult loginResult = repo.CheckLogin(data.Id, data.Password);
+
+    if (!loginResult.Success)
+        return Results.Json(new { success = false, message = "Invalid ID or Password" }, statusCode: 401);
+
+    var token = jwtService.GenerateToken(data.Id);
+
+    return Results.Ok(new
+    {
+        success = true,
+        token,
+    });
+})
+.WithName("CheckLogin");
 
 app.MapDefaultEndpoints();
 
