@@ -1,0 +1,10 @@
+{
+  "firstName": "Kevin",
+  "lastName": "Felker",
+  "email": "kanthonyfelker@gmail.com",
+  "passwordHash": "6d5RDVaOfWtLU3XmpTaf09fQ/X7gmoVsz3rui+FlXoQ=",
+  "passwordSalt": "aMu5LDHqNoiqWiWnriKsQQ==",
+  "yearlyIncome": 77500,
+  "expenses": [],
+  "id": "bb05ff66-aea1-4117-9906-6abf1f5bca2d"
+}

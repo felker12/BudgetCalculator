@@ -11,6 +11,7 @@ using System.Diagnostics;
 using System.Security.Claims;
 using System.Text;
 using BudgetCalculator.Server.Data;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -95,28 +96,37 @@ api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, Passwor
             user.Id.ToString() + Constants.FileInfo.Json
         );
 
-    AddUser.Create(user, path);
+    var success = AddUser.Create(user, path);
+
+    return Results.Ok(true);
 })
 .WithName("AddUser");
 
 api.MapPost("add-expense", async (Guid userId) =>
 {
 
+    return Results.Ok();
 })
 .WithName("AddExpense");
 
-api.MapPost("check-login", (LoginRequest data, EmployeeRespository repo, JwtService jwtService) =>
+api.MapPost("check-login", (LoginRequest data, EmployeeRespository repo, JwtService jwtService, IWebHostEnvironment env) =>
 {
     if (string.IsNullOrEmpty(data.Password))
         return Results.BadRequest("Invalid input data.");
 
+    Guid? id = repo.GetIdByEmail(data.Email);
+
+    if (id is not Guid userId)
+        return Results.BadRequest("Invalid input data.");
+
     //Check login credentials against the database
-    LoginResult loginResult = repo.CheckLogin(data.Id, data.Password);
+    LoginResult loginResult = 
+        repo.CheckLogin(userId, data.Password);
 
     if (!loginResult.Success)
         return Results.Json(new { success = false, message = "Invalid ID or Password" }, statusCode: 401);
 
-    var token = jwtService.GenerateToken(data.Id);
+    var token = jwtService.GenerateToken(userId);
 
     return Results.Ok(new
     {

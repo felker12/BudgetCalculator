@@ -26,7 +26,7 @@ const Nav = () => {
                   rounded border min-w-37.5 z-10 border-slate-600"
                 >
                   {link.children!.map((child) => (
-                    <li className="ml-2">
+                    <li key={child.name} className="ml-2">
                       <Link href={child.path}>{child.name}</Link>
                     </li>
                   ))}

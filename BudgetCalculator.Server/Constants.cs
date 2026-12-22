@@ -21,6 +21,11 @@ public class Constants
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase, // Converts "Name" to "name"
             //IncludeFields = true                               // Includes public fields, not just properties
         };
+
+        public static readonly JsonSerializerOptions JsonDeserializerOptions = new()
+        {
+            PropertyNameCaseInsensitive = true,
+        };
     }
 
     public static string GetSaveFolderPath()

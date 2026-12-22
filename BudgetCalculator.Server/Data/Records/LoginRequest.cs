@@ -3,6 +3,6 @@
 namespace BudgetCalculator.Server.Data.Records;
 
 public sealed record LoginRequest(
-    [property: JsonPropertyName("id")] Guid Id,
+    [property: JsonPropertyName("email")] string Email,
     [property: JsonPropertyName("password")] string Password
 );

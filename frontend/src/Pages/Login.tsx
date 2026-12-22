@@ -27,7 +27,7 @@ const Login = () => {
   const navigate = useNavigate();
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission logic here
+
     const formData = new FormData(e.currentTarget);
 
     const data: LoginRequest = {
@@ -35,7 +35,11 @@ const Login = () => {
       password: String(formData.get("password") ?? ""),
     };
 
+    console.log(data);
+
     const result = await handleLogin("api/check-login", data);
+
+    console.log(result);
 
     if (result) {
       navigate("/", { replace: true });

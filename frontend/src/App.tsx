@@ -1,7 +1,7 @@
 function App() {
   return (
     <div>
-      <span> body </span>
+      <span> Welcome To The Budget Calculator </span>
     </div>
   );
 }

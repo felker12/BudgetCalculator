@@ -22,7 +22,7 @@ const NewUser = () => {
   const navigate = useNavigate();
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission logic here
+
     const formData = new FormData(e.currentTarget);
 
     const data: UserInfo = {
@@ -35,6 +35,8 @@ const NewUser = () => {
     };
 
     const result = await createUser("api/add-user", data);
+
+    console.log(result);
 
     if (result) {
       navigate("/login");

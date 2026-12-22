@@ -1,6 +1,8 @@
 ﻿using BudgetCalculator.Server.Data.Records;
 using BudgetCalculator.Server.Security;
+using System.Diagnostics;
 using System.Text.Json;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BudgetCalculator.Server.Data;
 
@@ -28,7 +30,9 @@ public class EmployeeRespository(PasswordService ps, IWebHostEnvironment env)
                 id.ToString() + Constants.FileInfo.Json
             );
 
-        var user = JsonSerializer.Deserialize<UserInfo>(path);
+        var user = JsonSerializer.Deserialize<UserInfo>(
+            File.ReadAllText(path),
+            Constants.FileInfo.JsonDeserializerOptions);
 
         if(user is null)
             return new LoginResult(false);
@@ -37,5 +41,57 @@ public class EmployeeRespository(PasswordService ps, IWebHostEnvironment env)
             return new LoginResult(false);
 
         return new LoginResult(true);
+    }
+
+    public Guid? GetIdByEmail(string email)
+    {
+        UserInfo? user;
+        Guid? id = null;
+
+        string fileLocation =
+        Path.Combine(
+            env.ContentRootPath,
+            Constants.GetUserSaveLocation()
+        );
+
+        if (Directory.Exists(fileLocation) is false)
+        {
+            return id;
+        }
+
+        Debug.WriteLine("file directory: " + fileLocation);
+
+        foreach (string filePath in Directory.EnumerateFiles(fileLocation))
+        {
+            Debug.WriteLine($"file path: {filePath}");
+
+            user = JsonSerializer.Deserialize<UserInfo>(
+                File.ReadAllText(filePath),
+                Constants.FileInfo.JsonDeserializerOptions);
+
+            if (user is null){
+                Debug.WriteLine("user is null");
+
+                continue;
+            }
+
+            Debug.WriteLine($"users email: {user.Email}\n" +
+                $"users id: {user.Id}");
+
+            if (string.Equals(
+                user.Email,
+                email,
+                StringComparison.OrdinalIgnoreCase)
+            )
+            {
+                id = user.Id;
+
+                Debug.WriteLine("email found");
+
+                break;
+            }
+        }
+
+        return id;
     }
 }
