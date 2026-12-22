@@ -1,12 +1,19 @@
-import { Links, type LinkItem } from "../Constants/NavLinks.ts";
+//import { useLocation } from "react-router";
+import { Links, CombinedLinks, type LinkItem } from "../Constants/NavLinks.ts";
 import Link from "./Ui/Link.tsx";
 import { ChevronDown } from "lucide-react";
 
 const Nav = () => {
+  //const location = useLocation();
+
+  const id = localStorage.getItem("id");
+
+  const links = id ? CombinedLinks : Links;
+
   return (
     <nav>
       <ul className="flex gap-4">
-        {Links.map((link: LinkItem) => {
+        {links.map((link: LinkItem) => {
           const hasChildren = Boolean(link.children?.length);
 
           if (hasChildren) {
@@ -27,7 +34,7 @@ const Nav = () => {
                 >
                   {link.children!.map((child) => (
                     <li key={child.name} className="ml-2">
-                      <Link href={child.path}>{child.name}</Link>
+                      <Link {...child} />
                     </li>
                   ))}
                 </ul>
@@ -37,7 +44,7 @@ const Nav = () => {
 
           return (
             <li key={link.name}>
-              <Link href={link.path}>{link.name}</Link>
+              <Link {...link} />
             </li>
           );
         })}

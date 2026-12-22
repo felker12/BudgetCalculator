@@ -10,7 +10,6 @@ using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics;
 using System.Security.Claims;
 using System.Text;
-using BudgetCalculator.Server.Data;
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -132,6 +131,7 @@ api.MapPost("check-login", (LoginRequest data, EmployeeRespository repo, JwtServ
     {
         success = true,
         token,
+        id,
     });
 })
 .WithName("CheckLogin");

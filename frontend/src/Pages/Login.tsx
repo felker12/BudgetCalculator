@@ -18,6 +18,7 @@ const handleLogin = async (
 
   if (result.success) {
     localStorage.setItem("token", result.token);
+    localStorage.setItem("id", result.id);
   }
 
   return result.success;
@@ -35,14 +36,10 @@ const Login = () => {
       password: String(formData.get("password") ?? ""),
     };
 
-    console.log(data);
-
     const result = await handleLogin("api/check-login", data);
 
-    console.log(result);
-
     if (result) {
-      navigate("/", { replace: true });
+      navigate("/expenses", { replace: true });
     }
   };
   return (

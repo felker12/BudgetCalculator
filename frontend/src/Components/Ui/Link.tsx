@@ -1,19 +1,20 @@
-import type { AnchorHTMLAttributes } from "react";
+import { NavLink } from "react-router";
+import type { LinkItem } from "../../Constants/NavLinks";
 
-function Link({
-  href,
-  children,
-  className = "",
-  ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement>) {
+function Link({ path, name }: LinkItem) {
+  if (path === undefined) return null;
+
   return (
-    <a
-      href={href}
-      className={`text-slate-500 hover:text-slate-300 hover:underline font-medium transition-colors ${className}`}
-      {...props}
+    <NavLink
+      to={path}
+      className={({ isActive }) =>
+        `font-medium transition-colors hover:text-slate-300 ${
+          isActive ? "text-slate-100 underline" : "text-slate-500"
+        }`
+      }
     >
-      {children}
-    </a>
+      {name}
+    </NavLink>
   );
 }
 

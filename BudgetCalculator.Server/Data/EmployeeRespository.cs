@@ -59,19 +59,13 @@ public class EmployeeRespository(PasswordService ps, IWebHostEnvironment env)
             return id;
         }
 
-        Debug.WriteLine("file directory: " + fileLocation);
-
         foreach (string filePath in Directory.EnumerateFiles(fileLocation))
         {
-            Debug.WriteLine($"file path: {filePath}");
-
             user = JsonSerializer.Deserialize<UserInfo>(
                 File.ReadAllText(filePath),
                 Constants.FileInfo.JsonDeserializerOptions);
 
             if (user is null){
-                Debug.WriteLine("user is null");
-
                 continue;
             }
 
@@ -85,9 +79,6 @@ public class EmployeeRespository(PasswordService ps, IWebHostEnvironment env)
             )
             {
                 id = user.Id;
-
-                Debug.WriteLine("email found");
-
                 break;
             }
         }

@@ -1,8 +1,6 @@
-export interface LinkItem {
-  name: string;
-  path?: string;
-  children?: LinkItem[];
-}
+export type LinkItem =
+  | { name: string; path: string; children?: never }
+  | { name: string; children: LinkItem[]; path?: never };
 
 export const Links: LinkItem[] = [
   { name: "Home", path: "/" },
@@ -14,3 +12,9 @@ export const Links: LinkItem[] = [
     ],
   },
 ];
+
+export const AuthedLinks: LinkItem[] = [
+  { name: "Expenses", path: "/expenses" },
+];
+
+export const CombinedLinks: LinkItem[] = [...Links, ...AuthedLinks];
