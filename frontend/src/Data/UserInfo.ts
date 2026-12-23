@@ -1,10 +1,19 @@
 import { type Expense } from "./Expense";
 
 export interface UserInfo {
-  FirstName: string;
-  LastName: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
-  YearlyIncome: number;
-  Expenses: Expense[];
+  yearlyIncome: number;
+  expenses: Expense[];
+}
+
+export interface UserRecord {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  yearlyIncome: number;
+  expenses: Expense[];
 }

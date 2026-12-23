@@ -26,12 +26,12 @@ const NewUser = () => {
     const formData = new FormData(e.currentTarget);
 
     const data: UserInfo = {
-      FirstName: String(formData.get("firstName") ?? ""),
-      LastName: String(formData.get("lastName") ?? ""),
+      firstName: String(formData.get("firstName") ?? ""),
+      lastName: String(formData.get("lastName") ?? ""),
       email: String(formData.get("email") ?? ""),
       password: String(formData.get("password") ?? ""),
-      YearlyIncome: Number(formData.get("income")),
-      Expenses: [],
+      yearlyIncome: Number(formData.get("income")),
+      expenses: [],
     };
 
     const result = await createUser("api/add-user", data);

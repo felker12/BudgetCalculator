@@ -6,10 +6,10 @@
   },
   "servers": [
     {
-      "url": "https://localhost:17529"
+      "url": "https://localhost:30861"
     },
     {
-      "url": "http://localhost:17528"
+      "url": "http://localhost:30860"
     }
   ],
   "paths": {
@@ -36,6 +36,19 @@
         }
       }
     },
+    "/api/get-user": {
+      "get": {
+        "tags": [
+          "BudgetCalculator.Server"
+        ],
+        "operationId": "GetUser",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/add-expense": {
       "post": {
         "tags": [
@@ -45,6 +58,30 @@
         "parameters": [
           {
             "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/get-expenses": {
+      "get": {
+        "tags": [
+          "BudgetCalculator.Server"
+        ],
+        "operationId": "GetExpenses",
+        "parameters": [
+          {
+            "name": "userID",
             "in": "query",
             "required": true,
             "schema": {
@@ -86,6 +123,37 @@
   },
   "components": {
     "schemas": {
+      "Expense": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "float"
+          },
+          "monthlyOccurrences": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "LoginRequest": {
         "required": [
           "email",
@@ -123,6 +191,12 @@
               "string"
             ],
             "format": "float"
+          },
+          "expenses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Expense"
+            }
           }
         }
       }

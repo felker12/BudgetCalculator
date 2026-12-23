@@ -100,12 +100,46 @@ api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, Passwor
 })
 .WithName("AddUser");
 
-api.MapPost("add-expense", async (Guid userId) =>
+api.MapGet("get-user", [Authorize] (
+    ClaimsPrincipal user,
+    EmployeeRespository repo) =>
+{
+    var userIdClaim = user.FindFirstValue(
+        ClaimTypes.NameIdentifier
+    );
+
+    if (!Guid.TryParse(userIdClaim, out var userId))
+        return Results.Unauthorized();
+
+    var record = repo.GetUserRecord(userId);
+
+    if (record is null)
+        return Results.NotFound();
+
+    return Results.Ok(new
+    {
+        Id = userId,
+        record.FirstName,
+        record.LastName,
+        record.Email,
+        record.YearlyIncome,
+        record.Expenses
+    });
+})
+.WithName("GetUser");
+
+api.MapPost("add-expense", [Authorize] async (Guid userId) =>
 {
 
     return Results.Ok();
 })
 .WithName("AddExpense");
+
+api.MapGet("get-expenses", [Authorize] async (Guid userID) =>
+{
+
+})
+.WithName("GetExpenses");
 
 api.MapPost("check-login", (LoginRequest data, EmployeeRespository repo, JwtService jwtService, IWebHostEnvironment env) =>
 {

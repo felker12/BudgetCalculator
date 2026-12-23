@@ -2,7 +2,6 @@
 using BudgetCalculator.Server.Security;
 using System.Diagnostics;
 using System.Text.Json;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BudgetCalculator.Server.Data;
 
@@ -69,9 +68,6 @@ public class EmployeeRespository(PasswordService ps, IWebHostEnvironment env)
                 continue;
             }
 
-            Debug.WriteLine($"users email: {user.Email}\n" +
-                $"users id: {user.Id}");
-
             if (string.Equals(
                 user.Email,
                 email,
@@ -84,5 +80,22 @@ public class EmployeeRespository(PasswordService ps, IWebHostEnvironment env)
         }
 
         return id;
+    }
+
+    public UserRecord? GetUserRecord(Guid userId)
+    {
+        string path = Path.Combine(
+            env.ContentRootPath,
+            Constants.GetUserSaveLocation(),
+            userId.ToString() + Constants.FileInfo.Json
+        );
+
+        if (!File.Exists(path))
+            return null;
+
+        return JsonSerializer.Deserialize<UserRecord>(
+            File.ReadAllText(path),
+            Constants.FileInfo.JsonDeserializerOptions
+        );
     }
 }
