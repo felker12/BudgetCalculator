@@ -1,9 +1,13 @@
 import Nav from "../../Components/Nav.tsx";
 
-const Header = () => {
+interface HeaderProps {
+  authStatus: boolean;
+}
+
+const Header = ({ authStatus }: HeaderProps) => {
   return (
     <header className="border-b border-slate-700 px-2 py-2 w-full bg-slate-900/70">
-      <Nav />
+      <Nav authStatus={authStatus} />
     </header>
   );
 };

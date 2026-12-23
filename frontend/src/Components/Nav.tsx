@@ -3,12 +3,13 @@ import { Links, CombinedLinks, type LinkItem } from "../Constants/NavLinks.ts";
 import Link from "./Ui/Link.tsx";
 import { ChevronDown } from "lucide-react";
 
-const Nav = () => {
+interface NavProps {
+  authStatus: boolean;
+}
+const Nav = ({ authStatus }: NavProps) => {
   //const location = useLocation();
 
-  const id = localStorage.getItem("id");
-
-  const links = id ? CombinedLinks : Links;
+  const links = authStatus ? CombinedLinks : Links;
 
   return (
     <nav>

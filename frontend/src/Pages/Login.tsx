@@ -1,6 +1,7 @@
 import TextInput from "../Components/Ui/TextInput.tsx";
-import { useNavigate } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import { type LoginRequest } from "../Data/LoginRequest.ts";
+import type { AuthOutletContext } from "../Layout/LayoutComponents/Body.tsx";
 
 const handleLogin = async (
   url: string,
@@ -26,6 +27,7 @@ const handleLogin = async (
 
 const Login = () => {
   const navigate = useNavigate();
+  const { setAuthStatus } = useOutletContext<AuthOutletContext>();
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -39,6 +41,7 @@ const Login = () => {
     const result = await handleLogin("api/check-login", data);
 
     if (result) {
+      setAuthStatus(true);
       navigate("/expenses", { replace: true });
     }
   };
