@@ -8,8 +8,8 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "userId",
-        "Type": "System.Guid",
+        "Name": "expense",
+        "Type": "BudgetCalculator.Server.Data.Expense",
         "IsRequired": true
       }
     ],

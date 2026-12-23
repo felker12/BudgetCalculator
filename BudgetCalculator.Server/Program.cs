@@ -54,6 +54,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<EmployeeRespository>();
+builder.Services.AddScoped<UserCommands>();
 
 var app = builder.Build();
 
@@ -73,7 +74,7 @@ app.UseAuthorization();
 
 var api = app.MapGroup("/api");
 
-api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, PasswordService ps) =>
+api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, PasswordService ps, UserCommands commands) =>
 {
     var user = UserRecordConvertor.Convert(data, ps);
 
@@ -94,7 +95,7 @@ api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, Passwor
             user.Id.ToString() + Constants.FileInfo.Json
         );
 
-    var success = AddUser.Create(user, path);
+    var success = commands.WriteUser(user, path);
 
     return Results.Ok(true);
 })
@@ -128,8 +129,27 @@ api.MapGet("get-user", [Authorize] (
 })
 .WithName("GetUser");
 
-api.MapPost("add-expense", [Authorize] async (Guid userId) =>
+api.MapPost("add-expense", [Authorize] async (
+    ClaimsPrincipal user,
+    EmployeeRespository repo,
+    IWebHostEnvironment env,
+    Expense expense) =>
 {
+    Console.WriteLine("add expense endpoint reached");
+
+    var userIdClaim = user.FindFirstValue(
+        ClaimTypes.NameIdentifier
+    );
+
+    if (!Guid.TryParse(userIdClaim, out var userId))
+        return Results.Unauthorized();
+
+
+    Console.WriteLine($"Name: {expense.Name}");
+    Console.WriteLine($"Category: {expense.Category}");
+    Console.WriteLine($"Amount: {expense.Amount}");
+    Console.WriteLine($"Occurrences: {expense.MonthlyOccurrences}");
+
 
     return Results.Ok();
 })

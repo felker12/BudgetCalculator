@@ -1,6 +1,5 @@
 ﻿using BudgetCalculator.Server.Data.Records;
 using BudgetCalculator.Server.Security;
-using System.Diagnostics;
 using System.Text.Json;
 
 namespace BudgetCalculator.Server.Data;
