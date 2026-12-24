@@ -6,7 +6,7 @@
         public string LastName { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Password { get; set; } = string.Empty;
-        public float YearlyIncome { get; set; } = 0;
+        public decimal YearlyIncome { get; set; } = 0;
         public List<Expense> Expenses { get; set; } = [];
     }
 }

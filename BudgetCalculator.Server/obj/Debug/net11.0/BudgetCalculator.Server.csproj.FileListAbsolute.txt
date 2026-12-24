@@ -146,4 +146,3 @@ C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculat
 C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll
-C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.Server\obj\Debug\net11.0\compressed\ibfxc0v2a5-{0}-in3pa508eq-in3pa508eq.gz

@@ -3,6 +3,7 @@ using BudgetCalculator.Server.Commands;
 using BudgetCalculator.Server.Data;
 using BudgetCalculator.Server.Data.Converter;
 using BudgetCalculator.Server.Data.Records;
+using BudgetCalculator.Server.Queries;
 using BudgetCalculator.Server.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -53,7 +54,8 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<JwtService>();
-builder.Services.AddScoped<EmployeeRespository>();
+builder.Services.AddScoped<LoginService>();
+builder.Services.AddScoped<UserQueries>();
 builder.Services.AddScoped<UserCommands>();
 
 var app = builder.Build();
@@ -74,28 +76,14 @@ app.UseAuthorization();
 
 var api = app.MapGroup("/api");
 
-api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, PasswordService ps, UserCommands commands) =>
+api.MapPost("add-user", async (
+    UserRecord data, 
+    PasswordService ps, 
+    UserCommands commands) =>
 {
     var user = UserRecordConvertor.Convert(data, ps);
 
-    string fileLocation =
-        Path.Combine(
-            env.ContentRootPath,
-            Constants.GetUserSaveLocation()
-        );
-
-    if(Directory.Exists(fileLocation) is false)
-    {
-        Directory.CreateDirectory(fileLocation);
-    }
-
-    string path =
-        Path.Combine(
-            fileLocation,
-            user.Id.ToString() + Constants.FileInfo.Json
-        );
-
-    var success = commands.WriteUser(user, path);
+    var success = commands.WriteUser(user);
 
     return Results.Ok(true);
 })
@@ -103,7 +91,7 @@ api.MapPost("add-user", async (UserRecord data, IWebHostEnvironment env, Passwor
 
 api.MapGet("get-user", [Authorize] (
     ClaimsPrincipal user,
-    EmployeeRespository repo) =>
+    UserQueries queries) =>
 {
     var userIdClaim = user.FindFirstValue(
         ClaimTypes.NameIdentifier
@@ -112,7 +100,7 @@ api.MapGet("get-user", [Authorize] (
     if (!Guid.TryParse(userIdClaim, out var userId))
         return Results.Unauthorized();
 
-    var record = repo.GetUserRecord(userId);
+    var record = queries.GetByID<UserRecord>(userId);
 
     if (record is null)
         return Results.NotFound();
@@ -131,8 +119,7 @@ api.MapGet("get-user", [Authorize] (
 
 api.MapPost("add-expense", [Authorize] async (
     ClaimsPrincipal user,
-    EmployeeRespository repo,
-    IWebHostEnvironment env,
+    UserCommands commands,
     Expense expense) =>
 {
     Console.WriteLine("add expense endpoint reached");
@@ -144,36 +131,35 @@ api.MapPost("add-expense", [Authorize] async (
     if (!Guid.TryParse(userIdClaim, out var userId))
         return Results.Unauthorized();
 
-
     Console.WriteLine($"Name: {expense.Name}");
     Console.WriteLine($"Category: {expense.Category}");
     Console.WriteLine($"Amount: {expense.Amount}");
     Console.WriteLine($"Occurrences: {expense.MonthlyOccurrences}");
 
+    commands.AddUserExpense(userId, expense);
 
     return Results.Ok();
 })
 .WithName("AddExpense");
 
-api.MapGet("get-expenses", [Authorize] async (Guid userID) =>
-{
-
-})
-.WithName("GetExpenses");
-
-api.MapPost("check-login", (LoginRequest data, EmployeeRespository repo, JwtService jwtService, IWebHostEnvironment env) =>
+api.MapPost("check-login", (
+    LoginRequest data, 
+    LoginService login, 
+    JwtService jwtService,
+    UserQueries queries,
+    IWebHostEnvironment env) =>
 {
     if (string.IsNullOrEmpty(data.Password))
         return Results.BadRequest("Invalid input data.");
 
-    Guid? id = repo.GetIdByEmail(data.Email);
+    Guid? id = queries.GetIdByEmail(data.Email);
 
     if (id is not Guid userId)
         return Results.BadRequest("Invalid input data.");
 
     //Check login credentials against the database
     LoginResult loginResult = 
-        repo.CheckLogin(userId, data.Password);
+        login.CheckLogin(userId, data.Password);
 
     if (!loginResult.Success)
         return Results.Json(new { success = false, message = "Invalid ID or Password" }, statusCode: 401);

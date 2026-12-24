@@ -7,7 +7,7 @@ public class UserInfo : DataClass
     public string Email { get; set; } = string.Empty;
     public byte[] PasswordHash { get; set; } = [];
     public byte[] PasswordSalt { get; set; } = [];
-    public float YearlyIncome { get; set; } = 0;
+    public decimal YearlyIncome { get; set; } = 0;
     public List<Expense> Expenses { get; set; } = [];
 
     //public float TotalMonthlyExpenseAmount => Expenses.Sum(e => e.Amount * e.MonthlyOccurrences);

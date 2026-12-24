@@ -1,45 +1,35 @@
 ﻿using BudgetCalculator.Server.Data;
-using System.Text.Json;
+using BudgetCalculator.Server.Data.Shared;
+using BudgetCalculator.Server.Queries;
 
 namespace BudgetCalculator.Server.Commands;
 
-public class UserCommands(IWebHostEnvironment env)
+public class UserCommands(UserQueries queries)
 {
-    private readonly IWebHostEnvironment _env = env;
-
-    private string GetUserSavePathById(string userId)
+    public bool WriteUser(UserInfo data)
     {
-        string fileLocation =
-        Path.Combine(
-            _env.ContentRootPath,
-            Constants.GetUserSaveLocation()
-        );
-
-        if (Directory.Exists(fileLocation) is false)
-            Directory.CreateDirectory(fileLocation);
-
-        string path =
-            Path.Combine(
-                fileLocation,
-                userId + Constants.FileInfo.Json
-            );
-
-        return path;
-    }
-
-    public bool WriteUser(UserInfo data, string saveLocation)
-    {
-        // Convert object to JSON string
-        string jsonString = JsonSerializer.Serialize(data, Constants.FileInfo.JsonSerializerOptions);
-
-        //write the file
-        File.WriteAllText(saveLocation, jsonString);
+        JsonSerialization.Serialize(queries.GetUserSavePathById(data.Id), data);
 
         return true;
     }
 
-    public static void UpdateUser(Guid userID, UserInfo data)
+    public void UpdateUser(UserInfo data)
     {
+        WriteUser(data);
+    }
 
+    public bool AddUserExpense(Guid userId, Expense expense)
+    {
+        string path = queries.GetUserSavePathById(userId);
+
+        if (!File.Exists(path))
+            return false;
+
+        var user = JsonSerialization.Deserialize<UserInfo>(path);
+
+
+        //TODO
+
+        return true;
     }
 }
