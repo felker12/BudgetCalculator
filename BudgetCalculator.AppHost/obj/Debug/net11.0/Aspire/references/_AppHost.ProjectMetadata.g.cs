@@ -17,5 +17,5 @@ public class BudgetCalculator_AppHost
     /// <summary>
     /// The path to the Aspire Host project.
     /// </summary>
-    public static string ProjectPath => """C:\Users\kanth\Documents\TestProgrammingProjects\BudgetCalculator\BudgetCalculator.AppHost""";
+    public static string ProjectPath => """C:\Users\kanth\Documents\Programming\MyProjects\BudgetCalculator\BudgetCalculator.AppHost""";
 }

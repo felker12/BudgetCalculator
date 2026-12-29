@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BudgetCalculator.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28c6f20722a91a468dc14a601325c0f356d5ddae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7446e9f7c53a5ec12939c54a7f7d813c7f5d0df4")]
 [assembly: System.Reflection.AssemblyProductAttribute("BudgetCalculator.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BudgetCalculator.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -3316,11 +3316,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
+      "projectUniqueName": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
       "projectName": "BudgetCalculator.AppHost",
-      "projectPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
+      "projectPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
       "packagesPath": "C:\\Users\\kanth\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\obj\\",
+      "outputPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -3703,5 +3703,17 @@
         }
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'YamlDotNet' 18.1.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-r5w3-c3gf-w53h",
+      "libraryId": "YamlDotNet",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    }
+  ]
 }

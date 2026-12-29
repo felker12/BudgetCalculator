@@ -10,14 +10,14 @@
         "dependencies": {
           "Konscious.Security.Cryptography.Argon2": "1.3.1",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "11.0.1",
-          "Microsoft.AspNetCore.OpenApi": "11.0.0",
-          "Microsoft.Extensions.Http.Resilience": "10.10.0",
-          "Microsoft.Extensions.ServiceDiscovery": "10.10.0",
-          "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.18.0",
-          "OpenTelemetry.Extensions.Hosting": "1.18.0",
-          "OpenTelemetry.Instrumentation.AspNetCore": "1.18.0",
-          "OpenTelemetry.Instrumentation.Http": "1.18.0",
-          "OpenTelemetry.Instrumentation.Runtime": "1.18.0"
+          "Microsoft.AspNetCore.OpenApi": "11.0.1",
+          "Microsoft.Extensions.Http.Resilience": "11.1.0",
+          "Microsoft.Extensions.ServiceDiscovery": "11.1.0",
+          "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.22.0",
+          "OpenTelemetry.Extensions.Hosting": "1.22.0",
+          "OpenTelemetry.Instrumentation.AspNetCore": "1.22.0",
+          "OpenTelemetry.Instrumentation.Http": "1.22.0",
+          "OpenTelemetry.Instrumentation.Runtime": "1.22.0"
         },
         "runtime": {
           "BudgetCalculator.Server.dll": {}
@@ -56,14 +56,14 @@
           }
         }
       },
-      "Microsoft.AspNetCore.OpenApi/11.0.0": {
+      "Microsoft.AspNetCore.OpenApi/11.0.1": {
         "dependencies": {
           "Microsoft.OpenApi": "3.11.0"
         },
         "runtime": {
           "lib/net11.0/Microsoft.AspNetCore.OpenApi.dll": {
-            "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018",
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.126.57004",
             "localPath": "Microsoft.AspNetCore.OpenApi.dll"
           }
         }
@@ -77,125 +77,138 @@
           }
         }
       },
-      "Microsoft.Extensions.AmbientMetadata.Application/10.10.0": {
+      "Microsoft.Extensions.AmbientMetadata.Application/11.1.0": {
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.AmbientMetadata.Application.dll"
           }
         }
       },
-      "Microsoft.Extensions.Compliance.Abstractions/10.10.0": {
+      "Microsoft.Extensions.Compliance.Abstractions/11.1.0": {
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Compliance.Abstractions.dll"
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.AutoActivation/10.10.0": {
+      "Microsoft.Extensions.Compliance.Redaction/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Compliance.Abstractions": "11.1.0"
+        },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Compliance.Redaction.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
+            "localPath": "Microsoft.Extensions.Compliance.Redaction.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0": {
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.DependencyInjection.AutoActivation.dll"
           }
         }
       },
-      "Microsoft.Extensions.Diagnostics.ExceptionSummarization/10.10.0": {
+      "Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0": {
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll"
           }
         }
       },
-      "Microsoft.Extensions.Http.Diagnostics/10.10.0": {
+      "Microsoft.Extensions.Http.Diagnostics/11.1.0": {
         "dependencies": {
-          "Microsoft.Extensions.Telemetry": "10.10.0"
+          "Microsoft.Extensions.Compliance.Redaction": "11.1.0",
+          "Microsoft.Extensions.Telemetry": "11.1.0"
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Http.Diagnostics.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Http.Diagnostics.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Http.Diagnostics.dll"
           }
         }
       },
-      "Microsoft.Extensions.Http.Resilience/10.10.0": {
+      "Microsoft.Extensions.Http.Resilience/11.1.0": {
         "dependencies": {
-          "Microsoft.Extensions.Http.Diagnostics": "10.10.0",
-          "Microsoft.Extensions.Resilience": "10.10.0"
+          "Microsoft.Extensions.Http.Diagnostics": "11.1.0",
+          "Microsoft.Extensions.Resilience": "11.1.0"
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Http.Resilience.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Http.Resilience.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Http.Resilience.dll"
           }
         }
       },
-      "Microsoft.Extensions.Resilience/10.10.0": {
+      "Microsoft.Extensions.Resilience/11.1.0": {
         "dependencies": {
-          "Microsoft.Extensions.Diagnostics.ExceptionSummarization": "10.10.0",
-          "Microsoft.Extensions.Telemetry.Abstractions": "10.10.0",
-          "Polly.Extensions": "8.4.2",
-          "Polly.RateLimiting": "8.4.2"
+          "Microsoft.Extensions.Diagnostics.ExceptionSummarization": "11.1.0",
+          "Microsoft.Extensions.Telemetry.Abstractions": "11.1.0",
+          "Polly.Extensions": "8.7.0",
+          "Polly.RateLimiting": "8.7.0"
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Resilience.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Resilience.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Resilience.dll"
           }
         }
       },
-      "Microsoft.Extensions.ServiceDiscovery/10.10.0": {
+      "Microsoft.Extensions.ServiceDiscovery/11.1.0": {
         "dependencies": {
-          "Microsoft.Extensions.ServiceDiscovery.Abstractions": "10.10.0"
+          "Microsoft.Extensions.ServiceDiscovery.Abstractions": "11.1.0"
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.ServiceDiscovery.dll"
           }
         }
       },
-      "Microsoft.Extensions.ServiceDiscovery.Abstractions/10.10.0": {
+      "Microsoft.Extensions.ServiceDiscovery.Abstractions/11.1.0": {
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.ServiceDiscovery.Abstractions.dll"
           }
         }
       },
-      "Microsoft.Extensions.Telemetry/10.10.0": {
+      "Microsoft.Extensions.Telemetry/11.1.0": {
         "dependencies": {
-          "Microsoft.Extensions.AmbientMetadata.Application": "10.10.0",
-          "Microsoft.Extensions.DependencyInjection.AutoActivation": "10.10.0",
-          "Microsoft.Extensions.Telemetry.Abstractions": "10.10.0"
+          "Microsoft.Extensions.AmbientMetadata.Application": "11.1.0",
+          "Microsoft.Extensions.DependencyInjection.AutoActivation": "11.1.0",
+          "Microsoft.Extensions.Telemetry.Abstractions": "11.1.0"
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Telemetry.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Telemetry.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Telemetry.dll"
           }
         }
       },
-      "Microsoft.Extensions.Telemetry.Abstractions/10.10.0": {
+      "Microsoft.Extensions.Telemetry.Abstractions/11.1.0": {
         "dependencies": {
-          "Microsoft.Extensions.Compliance.Abstractions": "10.10.0"
+          "Microsoft.Extensions.Compliance.Abstractions": "11.1.0"
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
-            "assemblyVersion": "10.10.0.0",
-            "fileVersion": "10.1000.26.45902",
+          "lib/net11.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712",
             "localPath": "Microsoft.Extensions.Telemetry.Abstractions.dll"
           }
         }
@@ -280,128 +293,128 @@
           }
         }
       },
-      "OpenTelemetry/1.18.0": {
+      "OpenTelemetry/1.22.0": {
         "dependencies": {
-          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.18.0"
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.dll": {
+          "lib/net11.0/OpenTelemetry.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.18.0.2160",
+            "fileVersion": "1.22.0.2305",
             "localPath": "OpenTelemetry.dll"
           }
         }
       },
-      "OpenTelemetry.Api/1.18.0": {
+      "OpenTelemetry.Api/1.22.0": {
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Api.dll": {
+          "lib/net11.0/OpenTelemetry.Api.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.18.0.2160",
+            "fileVersion": "1.22.0.2305",
             "localPath": "OpenTelemetry.Api.dll"
           }
         }
       },
-      "OpenTelemetry.Api.ProviderBuilderExtensions/1.18.0": {
+      "OpenTelemetry.Api.ProviderBuilderExtensions/1.22.0": {
         "dependencies": {
-          "OpenTelemetry.Api": "1.18.0"
+          "OpenTelemetry.Api": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
+          "lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.18.0.2160",
+            "fileVersion": "1.22.0.2305",
             "localPath": "OpenTelemetry.Api.ProviderBuilderExtensions.dll"
           }
         }
       },
-      "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.18.0": {
+      "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.22.0": {
         "dependencies": {
-          "OpenTelemetry": "1.18.0"
+          "OpenTelemetry": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
+          "lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.18.0.2160",
+            "fileVersion": "1.22.0.2305",
             "localPath": "OpenTelemetry.Exporter.OpenTelemetryProtocol.dll"
           }
         }
       },
-      "OpenTelemetry.Extensions.Hosting/1.18.0": {
+      "OpenTelemetry.Extensions.Hosting/1.22.0": {
         "dependencies": {
-          "OpenTelemetry": "1.18.0"
+          "OpenTelemetry": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Extensions.Hosting.dll": {
+          "lib/net11.0/OpenTelemetry.Extensions.Hosting.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.18.0.2160",
+            "fileVersion": "1.22.0.2305",
             "localPath": "OpenTelemetry.Extensions.Hosting.dll"
           }
         }
       },
-      "OpenTelemetry.Instrumentation.AspNetCore/1.18.0": {
+      "OpenTelemetry.Instrumentation.AspNetCore/1.22.0": {
         "dependencies": {
-          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.18.0"
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
-            "assemblyVersion": "1.18.0.1289",
-            "fileVersion": "1.18.0.1289",
+          "lib/net11.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
+            "assemblyVersion": "1.22.0.1681",
+            "fileVersion": "1.22.0.1681",
             "localPath": "OpenTelemetry.Instrumentation.AspNetCore.dll"
           }
         }
       },
-      "OpenTelemetry.Instrumentation.Http/1.18.0": {
+      "OpenTelemetry.Instrumentation.Http/1.22.0": {
         "dependencies": {
-          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.18.0"
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.Http.dll": {
-            "assemblyVersion": "1.18.0.1290",
-            "fileVersion": "1.18.0.1290",
+          "lib/net11.0/OpenTelemetry.Instrumentation.Http.dll": {
+            "assemblyVersion": "1.22.0.1691",
+            "fileVersion": "1.22.0.1691",
             "localPath": "OpenTelemetry.Instrumentation.Http.dll"
           }
         }
       },
-      "OpenTelemetry.Instrumentation.Runtime/1.18.0": {
+      "OpenTelemetry.Instrumentation.Runtime/1.22.0": {
         "dependencies": {
-          "OpenTelemetry.Api": "1.18.0"
+          "OpenTelemetry.Api": "1.22.0"
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.Runtime.dll": {
-            "assemblyVersion": "1.18.0.1302",
-            "fileVersion": "1.18.0.1302",
+          "lib/net11.0/OpenTelemetry.Instrumentation.Runtime.dll": {
+            "assemblyVersion": "1.22.0.1697",
+            "fileVersion": "1.22.0.1697",
             "localPath": "OpenTelemetry.Instrumentation.Runtime.dll"
           }
         }
       },
-      "Polly.Core/8.4.2": {
+      "Polly.Core/8.7.0": {
         "runtime": {
           "lib/net8.0/Polly.Core.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.4.2.3950",
+            "fileVersion": "8.7.0.5801",
             "localPath": "Polly.Core.dll"
           }
         }
       },
-      "Polly.Extensions/8.4.2": {
+      "Polly.Extensions/8.7.0": {
         "dependencies": {
-          "Polly.Core": "8.4.2"
+          "Polly.Core": "8.7.0"
         },
         "runtime": {
           "lib/net8.0/Polly.Extensions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.4.2.3950",
+            "fileVersion": "8.7.0.5801",
             "localPath": "Polly.Extensions.dll"
           }
         }
       },
-      "Polly.RateLimiting/8.4.2": {
+      "Polly.RateLimiting/8.7.0": {
         "dependencies": {
-          "Polly.Core": "8.4.2"
+          "Polly.Core": "8.7.0"
         },
         "runtime": {
           "lib/net8.0/Polly.RateLimiting.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.4.2.3950",
+            "fileVersion": "8.7.0.5801",
             "localPath": "Polly.RateLimiting.dll"
           }
         }
@@ -448,12 +461,12 @@
       "path": "microsoft.aspnetcore.authentication.jwtbearer/11.0.1",
       "hashPath": "microsoft.aspnetcore.authentication.jwtbearer.11.0.1.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.OpenApi/11.0.0": {
+    "Microsoft.AspNetCore.OpenApi/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-B5nHzRjpd5BhKN1ijqc2X4QVuQCCbQAWL/q3wpJgUBZou60IT0wgi1eiU3fF/DAj21RgBHXYAVNCV/AJ9y1GKw==",
-      "path": "microsoft.aspnetcore.openapi/11.0.0",
-      "hashPath": "microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512"
+      "sha512": "sha512-irgiFC7FDQQ9vCesP2UCAeg1KnaPEzLxiQEvKhMUAAwVvac6DEewMzMegTIzspRn0GntGTBg8TSXb+dwzDOWnw==",
+      "path": "microsoft.aspnetcore.openapi/11.0.1",
+      "hashPath": "microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512"
     },
     "Microsoft.Bcl.Cryptography/10.0.2": {
       "type": "package",
@@ -462,82 +475,89 @@
       "path": "microsoft.bcl.cryptography/10.0.2",
       "hashPath": "microsoft.bcl.cryptography.10.0.2.nupkg.sha512"
     },
-    "Microsoft.Extensions.AmbientMetadata.Application/10.10.0": {
+    "Microsoft.Extensions.AmbientMetadata.Application/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Sa4xD2ab5yNRJYt4piS05C9b5Gpd1G3TZpvVJFgHyqLYdRThUNLcLHpREI4yjkmElCjHXoPcF+SHUim9cZ8cvQ==",
-      "path": "microsoft.extensions.ambientmetadata.application/10.10.0",
-      "hashPath": "microsoft.extensions.ambientmetadata.application.10.10.0.nupkg.sha512"
+      "sha512": "sha512-B1SOsjgqDmfUDdR17zncHrMdoMronwrp0gA1/T3YwCEkCI9lLqmb6Q8J5I3PVkdmwineo8upIN1b/GQZmFQGFw==",
+      "path": "microsoft.extensions.ambientmetadata.application/11.1.0",
+      "hashPath": "microsoft.extensions.ambientmetadata.application.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Compliance.Abstractions/10.10.0": {
+    "Microsoft.Extensions.Compliance.Abstractions/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Sh3ujDRJpCMNY4x+43ljCROt4qBOoWfsL8l816RPYZS1S+Tw277r5002rbB15Sh6hFcCT8mGYBO7NtpfSYrQ0Q==",
-      "path": "microsoft.extensions.compliance.abstractions/10.10.0",
-      "hashPath": "microsoft.extensions.compliance.abstractions.10.10.0.nupkg.sha512"
+      "sha512": "sha512-7dwf+1jIu8UhUDTfalHKus+s2X6Vt1aA/3SrGTaKsk1ArGWXOMgCld4tIjr2Sn2iJm/8QQX4ytQQotxx7mk8Sg==",
+      "path": "microsoft.extensions.compliance.abstractions/11.1.0",
+      "hashPath": "microsoft.extensions.compliance.abstractions.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.AutoActivation/10.10.0": {
+    "Microsoft.Extensions.Compliance.Redaction/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-AJ2lFnzzJkN2ZRvfPBKQ5k3EJFkhmsm1tEhWzK58KsxU+WK3GVOh/5WHUhQ56TWjnxGZCGgr0+U1QUuJ4rJVuA==",
-      "path": "microsoft.extensions.dependencyinjection.autoactivation/10.10.0",
-      "hashPath": "microsoft.extensions.dependencyinjection.autoactivation.10.10.0.nupkg.sha512"
+      "sha512": "sha512-TMBdIPl82B2p68k2tXsl28fKirB/lmmw7IfP0b+03xV2FDJg+z2Wj32FB4QIBdST11O05hb8iN0ZwsLEWyx+sA==",
+      "path": "microsoft.extensions.compliance.redaction/11.1.0",
+      "hashPath": "microsoft.extensions.compliance.redaction.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Diagnostics.ExceptionSummarization/10.10.0": {
+    "Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-/6C1XjuRYRXst3QUoFnQdL0Q2ZihDlxr8PQ4jei8MyjVRZEGFg+le6N90d/CdpdgIbDz/h8JIKY1psACYDhPRQ==",
-      "path": "microsoft.extensions.diagnostics.exceptionsummarization/10.10.0",
-      "hashPath": "microsoft.extensions.diagnostics.exceptionsummarization.10.10.0.nupkg.sha512"
+      "sha512": "sha512-snnCfxbbmfJPPk3pyhaLNkjQKyaZCf8d8QC4gkJpPr4aOmh/9uHqS6SSCvFcbzzpm+O+iAwcy82/91eyeVbBwQ==",
+      "path": "microsoft.extensions.dependencyinjection.autoactivation/11.1.0",
+      "hashPath": "microsoft.extensions.dependencyinjection.autoactivation.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Http.Diagnostics/10.10.0": {
+    "Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-yt9uQJSwh3hJag5NSDGEyWFbPKHaYem0w17TlSgv533NP8Kn56c5si870grJWGSL7aQyeUqxfKvDZxZpFaQUhw==",
-      "path": "microsoft.extensions.http.diagnostics/10.10.0",
-      "hashPath": "microsoft.extensions.http.diagnostics.10.10.0.nupkg.sha512"
+      "sha512": "sha512-6E2nXUjeEE90Q4LqXcFJydB84bCBld0Agef7eWQGp9uJW2qW5gxwSU7zGlYilOSeaW6VRUB/a0G18BhAIMBFQA==",
+      "path": "microsoft.extensions.diagnostics.exceptionsummarization/11.1.0",
+      "hashPath": "microsoft.extensions.diagnostics.exceptionsummarization.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Http.Resilience/10.10.0": {
+    "Microsoft.Extensions.Http.Diagnostics/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-KZw4jCU4RxHwjOXS7BUal3CnaupEJdGkJ9tPzE1Y2CR5x6IHMuxc6vNNWDiFIlnMa1TKGkta/Dfz3DQiFF1fxQ==",
-      "path": "microsoft.extensions.http.resilience/10.10.0",
-      "hashPath": "microsoft.extensions.http.resilience.10.10.0.nupkg.sha512"
+      "sha512": "sha512-LD5WE/vKCthno8R/CYTaNwdZEGNJAOygQtyVpwa3Zg8GkYuCreonVphFVDff3yxRdR7kMOg53PocFQG+KSH4bw==",
+      "path": "microsoft.extensions.http.diagnostics/11.1.0",
+      "hashPath": "microsoft.extensions.http.diagnostics.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Resilience/10.10.0": {
+    "Microsoft.Extensions.Http.Resilience/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-aYIiuCSqsIqpaqya2JchArkaWibMhiXTNj4+wkjv0s7A/Uy1dvc4MsCPTOtvOU3ffz0+vYRHi7GHcXqynZfdbQ==",
-      "path": "microsoft.extensions.resilience/10.10.0",
-      "hashPath": "microsoft.extensions.resilience.10.10.0.nupkg.sha512"
+      "sha512": "sha512-YUiWYdv039kKPqCg2fT7GLvZyMomgTREdlNCALK+Bqh0jlvioLqVqmqgZ4IVk/mE2bMCO5kdgRRiK0u8DeA7Gg==",
+      "path": "microsoft.extensions.http.resilience/11.1.0",
+      "hashPath": "microsoft.extensions.http.resilience.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.ServiceDiscovery/10.10.0": {
+    "Microsoft.Extensions.Resilience/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-YdTl+XNxLiy8OYCFsYuSKkTGE9VyBaJlL+hlN+g9fSLwn77z37mkkdsjMnw3JhUZLd5nHotl9yQMI4s57FX1Dw==",
-      "path": "microsoft.extensions.servicediscovery/10.10.0",
-      "hashPath": "microsoft.extensions.servicediscovery.10.10.0.nupkg.sha512"
+      "sha512": "sha512-x1cqPwlNmskapJbukwyVissA/RlNU/34pv2JwRpVRHUnmYXOsmd8SKF0Dz5Nl9mRehvP1hQcQjQlf4qCPAkIcA==",
+      "path": "microsoft.extensions.resilience/11.1.0",
+      "hashPath": "microsoft.extensions.resilience.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.ServiceDiscovery.Abstractions/10.10.0": {
+    "Microsoft.Extensions.ServiceDiscovery/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-4zhzINrA/ChIzU47J5EaJdVenCJvSXpcNPo7arvTXy8VrUijkjWqOksBSdoxTmlpSo1XBK/H4pKoNbNdLL4n1w==",
-      "path": "microsoft.extensions.servicediscovery.abstractions/10.10.0",
-      "hashPath": "microsoft.extensions.servicediscovery.abstractions.10.10.0.nupkg.sha512"
+      "sha512": "sha512-YQqo4Vdoe/8XOljFwnMqAougMH4OmaqSQbyZzG/1n3Zz/RpgVJX4K5yPKIXAS3poGDkX8SHeTTSGc/Ky/jhFcw==",
+      "path": "microsoft.extensions.servicediscovery/11.1.0",
+      "hashPath": "microsoft.extensions.servicediscovery.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Telemetry/10.10.0": {
+    "Microsoft.Extensions.ServiceDiscovery.Abstractions/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-GeJofTliWSVoYAeTfRbnp+TaOUl502yZIcZ+qHFiyOoAIzwTk12eKypnSR9uN2oiHgGW32Y0XN1i+VaQizl0IQ==",
-      "path": "microsoft.extensions.telemetry/10.10.0",
-      "hashPath": "microsoft.extensions.telemetry.10.10.0.nupkg.sha512"
+      "sha512": "sha512-ESf8XfqLMMMwSTl67sWdjHtyY8m9vrX8urCirhm1Ew8qaAWs2cYuCFTkaLwyJfMy9K4ikXc+BumAeCMF04tNIg==",
+      "path": "microsoft.extensions.servicediscovery.abstractions/11.1.0",
+      "hashPath": "microsoft.extensions.servicediscovery.abstractions.11.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Telemetry.Abstractions/10.10.0": {
+    "Microsoft.Extensions.Telemetry/11.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-I76SAZ95I5lYh4whVZvLpKhpvHI1o21FfGqiASU85GtIVA4ULv+TVIE5+swKhnC63+xI4XjCcIWa9LbyR3pFNw==",
-      "path": "microsoft.extensions.telemetry.abstractions/10.10.0",
-      "hashPath": "microsoft.extensions.telemetry.abstractions.10.10.0.nupkg.sha512"
+      "sha512": "sha512-bkoAv0zahmF18r8xNStTf3TI4UmNFvaQvUZ1IDVITp7yDj0fY36mB1LT+Nr/YoXUpZB+/lS73gg1fNj+BxxxEg==",
+      "path": "microsoft.extensions.telemetry/11.1.0",
+      "hashPath": "microsoft.extensions.telemetry.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Telemetry.Abstractions/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7DNtZVxihWDdqE8pXrD1T/lZ5o49rv1u12wdD+Jv/PIRDfE5nA6UCFk6PUwH2/gdZAv3QIciSZEI/PTEwBxZxQ==",
+      "path": "microsoft.extensions.telemetry.abstractions/11.1.0",
+      "hashPath": "microsoft.extensions.telemetry.abstractions.11.1.0.nupkg.sha512"
     },
     "Microsoft.IdentityModel.Abstractions/8.19.2": {
       "type": "package",
@@ -588,82 +608,82 @@
       "path": "microsoft.openapi/3.11.0",
       "hashPath": "microsoft.openapi.3.11.0.nupkg.sha512"
     },
-    "OpenTelemetry/1.18.0": {
+    "OpenTelemetry/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-13AKxycK+olOLe061MjliPTNBR/DUkjyRr0b9zwUhKyMjFS8lXS7G31R85rkbM55up2YFmdykWdAw2giBDJpiQ==",
-      "path": "opentelemetry/1.18.0",
-      "hashPath": "opentelemetry.1.18.0.nupkg.sha512"
+      "sha512": "sha512-2If8d0CrCh4QP8xyYCt5vqP/fgtNB6aTAbT/nmsCO05YrP0WTMY1rSSE/BoQR52O3c7cwIPuTb85XQzvHrgtDw==",
+      "path": "opentelemetry/1.22.0",
+      "hashPath": "opentelemetry.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Api/1.18.0": {
+    "OpenTelemetry.Api/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Dhzm5oughIY9EWckt2J1yXcEbXpki5WCL2q7prJoYxzH6C7jdkfGtPMTkUVZZ4AhjJKzQnlC+kLSIlmIVwC4Vw==",
-      "path": "opentelemetry.api/1.18.0",
-      "hashPath": "opentelemetry.api.1.18.0.nupkg.sha512"
+      "sha512": "sha512-jwdJu1EkhXpWXtWGrCXR+/pfp0LgmDnuozKYBrf4qzq89ZMTcCLArMRV0AaNipOv418bSJPIxZlN7fNYNSMQVw==",
+      "path": "opentelemetry.api/1.22.0",
+      "hashPath": "opentelemetry.api.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Api.ProviderBuilderExtensions/1.18.0": {
+    "OpenTelemetry.Api.ProviderBuilderExtensions/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-io6A6PJFp3vIObRGf6oPjdHsdglkinXt/0SpTDJHrVnsLxUtOzwh/QwTsnhBJ43wJ6QcGMkyNzsSSY8XEB1Q5Q==",
-      "path": "opentelemetry.api.providerbuilderextensions/1.18.0",
-      "hashPath": "opentelemetry.api.providerbuilderextensions.1.18.0.nupkg.sha512"
+      "sha512": "sha512-pHPXlxF2+beanv9Nvt0YwxLxWNojQ22wiPnXFbd0MG3QyV8sw5V0TdiFdRySobaAu1X2i5m89+TMCx9zQ/EeVA==",
+      "path": "opentelemetry.api.providerbuilderextensions/1.22.0",
+      "hashPath": "opentelemetry.api.providerbuilderextensions.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.18.0": {
+    "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Et3WAviooKGObZjUZN8d6eTsdJs1YM3ZoN+KlWSAHksTmHG1nyGi9XGo2wb0fkFMWK0g80FOPdR1njg52Dm+aw==",
-      "path": "opentelemetry.exporter.opentelemetryprotocol/1.18.0",
-      "hashPath": "opentelemetry.exporter.opentelemetryprotocol.1.18.0.nupkg.sha512"
+      "sha512": "sha512-sSj6QVRBSBfpMJXjJFJRJPr42YInUSXJz2jyFqTpVwM1EOdwOwxblFOoXqqyZYgyxd8FDwShhmarBbLeW1nyxw==",
+      "path": "opentelemetry.exporter.opentelemetryprotocol/1.22.0",
+      "hashPath": "opentelemetry.exporter.opentelemetryprotocol.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Extensions.Hosting/1.18.0": {
+    "OpenTelemetry.Extensions.Hosting/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-u+JMA82H65MKwMvd2qUpL8C2qE4Jux2nvX9hmy036UK/Apv2YyIRYCttF/vlX6nMPcAKI8BXkscmL4QG3C69fw==",
-      "path": "opentelemetry.extensions.hosting/1.18.0",
-      "hashPath": "opentelemetry.extensions.hosting.1.18.0.nupkg.sha512"
+      "sha512": "sha512-carHs4AXV6LbGN0R72tV3nEuwGCg5E4oxfPLbroijAF2CXq2+aXnmJG85/9sV78s3vW+Dc3x85zdwlQbJ9TWXg==",
+      "path": "opentelemetry.extensions.hosting/1.22.0",
+      "hashPath": "opentelemetry.extensions.hosting.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Instrumentation.AspNetCore/1.18.0": {
+    "OpenTelemetry.Instrumentation.AspNetCore/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-hBiMXE/CGIAHUOpi0gScNkjHB0L9XbCin5lZObL+dMBl4OmpndnHgxP3JZDnnGtU6qOzdeh8TYUV9f6Jgmmhlw==",
-      "path": "opentelemetry.instrumentation.aspnetcore/1.18.0",
-      "hashPath": "opentelemetry.instrumentation.aspnetcore.1.18.0.nupkg.sha512"
+      "sha512": "sha512-iQNbF/bs5Ra6ty8w+D5IZ6yaSIErt/pNxTbHVBTH9vX1ba7TYCZ5FdHbYtG50XH5DFad3PRQe/VSFiZ3Us0zpg==",
+      "path": "opentelemetry.instrumentation.aspnetcore/1.22.0",
+      "hashPath": "opentelemetry.instrumentation.aspnetcore.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Instrumentation.Http/1.18.0": {
+    "OpenTelemetry.Instrumentation.Http/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-/X57peOOa4a+9V4DSVXbuIWdsAxmU5gsxw8lu+gJU0zuewsYhC9f6qdm8GEW0VvqG9e+gxn0HdVR5G3YHcWDTw==",
-      "path": "opentelemetry.instrumentation.http/1.18.0",
-      "hashPath": "opentelemetry.instrumentation.http.1.18.0.nupkg.sha512"
+      "sha512": "sha512-FV25aCegveLIbNT7RvOJeq1+CvwmEYTMFJr+OPAw9+6WS+y/LuV6GOTfAqxp4yVDkrKx/VVuLqD4uPV6IwaznQ==",
+      "path": "opentelemetry.instrumentation.http/1.22.0",
+      "hashPath": "opentelemetry.instrumentation.http.1.22.0.nupkg.sha512"
     },
-    "OpenTelemetry.Instrumentation.Runtime/1.18.0": {
+    "OpenTelemetry.Instrumentation.Runtime/1.22.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-McuXGjBJDL/Cown2PxfUQysK98MZG7ZDjO/IKUtaAx8t1m0PB0d+QtJC79RFTVipMhRIwjJiULNOp0OGfZbvwg==",
-      "path": "opentelemetry.instrumentation.runtime/1.18.0",
-      "hashPath": "opentelemetry.instrumentation.runtime.1.18.0.nupkg.sha512"
+      "sha512": "sha512-fHlOPP0ySrwQHKFtFC42j32z3CwkTXxDTpxLAQn6wN/SO+6rivh5SOgsJdqAFFIm1HpDFuI0VSSh/E+veighKA==",
+      "path": "opentelemetry.instrumentation.runtime/1.22.0",
+      "hashPath": "opentelemetry.instrumentation.runtime.1.22.0.nupkg.sha512"
     },
-    "Polly.Core/8.4.2": {
+    "Polly.Core/8.7.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-BpE2I6HBYYA5tF0Vn4eoQOGYTYIK1BlF5EXVgkWGn3mqUUjbXAr13J6fZVbp7Q3epRR8yshacBMlsHMhpOiV3g==",
-      "path": "polly.core/8.4.2",
-      "hashPath": "polly.core.8.4.2.nupkg.sha512"
+      "sha512": "sha512-BS2t+nsBer16PIebCEPNBK5fgMisADQyRCd7K+BgkMWpFmSaiYE+rVVNpFhGRqUkJmNSLmw0uCNzHHWfgml28Q==",
+      "path": "polly.core/8.7.0",
+      "hashPath": "polly.core.8.7.0.nupkg.sha512"
     },
-    "Polly.Extensions/8.4.2": {
+    "Polly.Extensions/8.7.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-GZ9vRVmR0jV2JtZavt+pGUsQ1O1cuRKG7R7VOZI6ZDy9y6RNPvRvXK1tuS4ffUrv8L0FTea59oEuQzgS0R7zSA==",
-      "path": "polly.extensions/8.4.2",
-      "hashPath": "polly.extensions.8.4.2.nupkg.sha512"
+      "sha512": "sha512-qWLAolrrRkkmDRhQTWZRAxUWxoCmOvcTeFAb8DLEr/nroroq7zypWYvefX9W8h+gGIxRphB+DS0bXOohK8/rpA==",
+      "path": "polly.extensions/8.7.0",
+      "hashPath": "polly.extensions.8.7.0.nupkg.sha512"
     },
-    "Polly.RateLimiting/8.4.2": {
+    "Polly.RateLimiting/8.7.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ehTImQ/eUyO07VYW2WvwSmU9rRH200SKJ/3jku9rOkyWE0A2JxNFmAVms8dSn49QLSjmjFRRSgfNyOgr/2PSmA==",
-      "path": "polly.ratelimiting/8.4.2",
-      "hashPath": "polly.ratelimiting.8.4.2.nupkg.sha512"
+      "sha512": "sha512-PjbRSHNc0nCKYW26tXRuvj6gNny4HJOa2MHm5cZocyULYaNoGXnl5Q8Q1qKZB25d82E95B5pFvL2Kz6Yjh27GA==",
+      "path": "polly.ratelimiting/8.7.0",
+      "hashPath": "polly.ratelimiting.8.7.0.nupkg.sha512"
     },
     "System.IdentityModel.Tokens.Jwt/8.19.2": {
       "type": "package",

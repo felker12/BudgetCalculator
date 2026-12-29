@@ -6,11 +6,16 @@ namespace BudgetCalculator.Server.Commands;
 
 public class UserCommands(UserQueries queries)
 {
-    public bool WriteUser(UserInfo data)
+    public bool WriteUser(UserInfo data, string path)
     {
-        JsonSerialization.Serialize(queries.GetUserSavePathById(data.Id), data);
+        JsonSerialization.Serialize(path, data);
 
         return true;
+    }
+
+    public bool WriteUser(UserInfo data)
+    {
+        return WriteUser(data, queries.GetUserSavePathById(data.Id));
     }
 
     public void UpdateUser(UserInfo data)
@@ -27,9 +32,11 @@ public class UserCommands(UserQueries queries)
 
         var user = JsonSerialization.Deserialize<UserInfo>(path);
 
+        if (user is null)
+            return false;
 
-        //TODO
+        user.Expenses.Add(expense);
 
-        return true;
+        return WriteUser(user, path);
     }
 }

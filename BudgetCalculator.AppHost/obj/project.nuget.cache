@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "vy44BdB9Ik8=",
+  "dgSpecHash": "YeBU1FUDHr4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
+  "projectFilePath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\kanth\\.nuget\\packages\\aspire.hosting\\17.0.2\\aspire.hosting.17.0.2.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\aspire.hosting.apphost\\17.0.2\\aspire.hosting.apphost.17.0.2.nupkg.sha512",
@@ -70,5 +70,18 @@
     "C:\\Users\\kanth\\.nuget\\packages\\system.io.hashing\\11.0.0\\system.io.hashing.11.0.0.nupkg.sha512",
     "C:\\Users\\kanth\\.nuget\\packages\\yamldotnet\\18.1.0\\yamldotnet.18.1.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'YamlDotNet' 18.1.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-r5w3-c3gf-w53h",
+      "projectPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.AppHost\\BudgetCalculator.AppHost.csproj",
+      "libraryId": "YamlDotNet",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    }
+  ]
 }

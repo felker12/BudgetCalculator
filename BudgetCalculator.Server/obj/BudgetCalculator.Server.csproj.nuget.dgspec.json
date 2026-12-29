@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj": {}
+    "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj": {}
   },
   "projects": {
-    "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj": {
+    "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
+        "projectUniqueName": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
         "projectName": "BudgetCalculator.Server",
-        "projectPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
+        "projectPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
         "packagesPath": "C:\\Users\\kanth\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\obj\\",
+        "outputPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -62,35 +62,35 @@
             },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
-              "version": "[11.0.0, )"
+              "version": "[11.0.1, )"
             },
             "Microsoft.Extensions.Http.Resilience": {
               "target": "Package",
-              "version": "[10.10.0, )"
+              "version": "[11.1.0, )"
             },
             "Microsoft.Extensions.ServiceDiscovery": {
               "target": "Package",
-              "version": "[10.10.0, )"
+              "version": "[11.1.0, )"
             },
             "OpenTelemetry.Exporter.OpenTelemetryProtocol": {
               "target": "Package",
-              "version": "[1.18.0, )"
+              "version": "[1.22.0, )"
             },
             "OpenTelemetry.Extensions.Hosting": {
               "target": "Package",
-              "version": "[1.18.0, )"
+              "version": "[1.22.0, )"
             },
             "OpenTelemetry.Instrumentation.AspNetCore": {
               "target": "Package",
-              "version": "[1.18.0, )"
+              "version": "[1.22.0, )"
             },
             "OpenTelemetry.Instrumentation.Http": {
               "target": "Package",
-              "version": "[1.18.0, )"
+              "version": "[1.22.0, )"
             },
             "OpenTelemetry.Instrumentation.Runtime": {
               "target": "Package",
-              "version": "[1.18.0, )"
+              "version": "[1.22.0, )"
             }
           },
           "imports": [

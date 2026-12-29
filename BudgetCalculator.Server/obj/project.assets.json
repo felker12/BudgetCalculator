@@ -50,7 +50,7 @@
           "Microsoft.AspNetCore.App"
         ]
       },
-      "Microsoft.AspNetCore.OpenApi/11.0.0": {
+      "Microsoft.AspNetCore.OpenApi/11.0.1": {
         "type": "package",
         "dependencies": {
           "Microsoft.OpenApi": "[3.11.0, 4.0.0)"
@@ -88,99 +88,104 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
-      "Microsoft.Extensions.AmbientMetadata.Application/10.10.0": {
+      "Microsoft.Extensions.AmbientMetadata.Application/11.1.0": {
         "type": "package",
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
+          "lib/net11.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
+          "lib/net11.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
             "related": ".xml"
           }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
         }
       },
-      "Microsoft.Extensions.Compliance.Abstractions/10.10.0": {
+      "Microsoft.Extensions.Compliance.Abstractions/11.1.0": {
         "type": "package",
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
+          "lib/net11.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
+          "lib/net11.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
             "related": ".xml"
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.AutoActivation/10.10.0": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
-            "related": ".xml"
-          }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
-        }
-      },
-      "Microsoft.Extensions.Diagnostics.ExceptionSummarization/10.10.0": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
-            "related": ".xml"
-          }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
-        }
-      },
-      "Microsoft.Extensions.Http.Diagnostics/10.10.0": {
+      "Microsoft.Extensions.Compliance.Redaction/11.1.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.Telemetry": "10.10.0"
+          "Microsoft.Extensions.Compliance.Abstractions": "11.1.0"
         },
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.Http.Diagnostics.dll": {
+          "lib/net11.0/Microsoft.Extensions.Compliance.Redaction.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Http.Diagnostics.dll": {
+          "lib/net11.0/Microsoft.Extensions.Compliance.Redaction.dll": {
             "related": ".xml"
           }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
         }
       },
-      "Microsoft.Extensions.Http.Resilience/10.10.0": {
+      "Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0": {
         "type": "package",
-        "dependencies": {
-          "Microsoft.Extensions.Http.Diagnostics": "10.10.0",
-          "Microsoft.Extensions.Resilience": "10.10.0"
-        },
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.Http.Resilience.dll": {
+          "lib/net11.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Http.Resilience.dll": {
+          "lib/net11.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0": {
+        "type": "package",
+        "compile": {
+          "lib/net11.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Microsoft.Extensions.Http.Diagnostics/11.1.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Compliance.Redaction": "11.1.0",
+          "Microsoft.Extensions.Telemetry": "11.1.0"
+        },
+        "compile": {
+          "lib/net11.0/Microsoft.Extensions.Http.Diagnostics.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Http.Diagnostics.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Microsoft.Extensions.Http.Resilience/11.1.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Http.Diagnostics": "11.1.0",
+          "Microsoft.Extensions.Resilience": "11.1.0"
+        },
+        "compile": {
+          "lib/net11.0/Microsoft.Extensions.Http.Resilience.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Http.Resilience.dll": {
             "related": ".xml"
           }
         },
@@ -188,90 +193,84 @@
           "buildTransitive/net8.0/Microsoft.Extensions.Http.Resilience.targets": {}
         }
       },
-      "Microsoft.Extensions.Resilience/10.10.0": {
+      "Microsoft.Extensions.Resilience/11.1.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.Diagnostics.ExceptionSummarization": "10.10.0",
-          "Microsoft.Extensions.Telemetry.Abstractions": "10.10.0",
-          "Polly.Extensions": "8.4.2",
-          "Polly.RateLimiting": "8.4.2"
+          "Microsoft.Extensions.Diagnostics.ExceptionSummarization": "11.1.0",
+          "Microsoft.Extensions.Telemetry.Abstractions": "11.1.0",
+          "Polly.Extensions": "8.7.0",
+          "Polly.RateLimiting": "8.7.0"
         },
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.Resilience.dll": {
+          "lib/net11.0/Microsoft.Extensions.Resilience.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Resilience.dll": {
-            "related": ".xml"
-          }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
-        }
-      },
-      "Microsoft.Extensions.ServiceDiscovery/10.10.0": {
-        "type": "package",
-        "dependencies": {
-          "Microsoft.Extensions.ServiceDiscovery.Abstractions": "10.10.0"
-        },
-        "compile": {
-          "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.dll": {
+          "lib/net11.0/Microsoft.Extensions.Resilience.dll": {
             "related": ".xml"
           }
         }
       },
-      "Microsoft.Extensions.ServiceDiscovery.Abstractions/10.10.0": {
+      "Microsoft.Extensions.ServiceDiscovery/11.1.0": {
         "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.ServiceDiscovery.Abstractions": "11.1.0"
+        },
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll": {
+          "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll": {
+          "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.dll": {
             "related": ".xml"
           }
         }
       },
-      "Microsoft.Extensions.Telemetry/10.10.0": {
+      "Microsoft.Extensions.ServiceDiscovery.Abstractions/11.1.0": {
         "type": "package",
-        "dependencies": {
-          "Microsoft.Extensions.AmbientMetadata.Application": "10.10.0",
-          "Microsoft.Extensions.DependencyInjection.AutoActivation": "10.10.0",
-          "Microsoft.Extensions.Telemetry.Abstractions": "10.10.0"
-        },
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.Telemetry.dll": {
+          "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Telemetry.dll": {
+          "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll": {
             "related": ".xml"
           }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
         }
       },
-      "Microsoft.Extensions.Telemetry.Abstractions/10.10.0": {
+      "Microsoft.Extensions.Telemetry/11.1.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.Compliance.Abstractions": "10.10.0"
+          "Microsoft.Extensions.AmbientMetadata.Application": "11.1.0",
+          "Microsoft.Extensions.DependencyInjection.AutoActivation": "11.1.0",
+          "Microsoft.Extensions.Telemetry.Abstractions": "11.1.0"
         },
         "compile": {
-          "lib/net10.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
+          "lib/net11.0/Microsoft.Extensions.Telemetry.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
+          "lib/net11.0/Microsoft.Extensions.Telemetry.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Microsoft.Extensions.Telemetry.Abstractions/11.1.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Compliance.Abstractions": "11.1.0"
+        },
+        "compile": {
+          "lib/net11.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
             "related": ".xml"
           }
         },
@@ -388,95 +387,95 @@
           }
         }
       },
-      "OpenTelemetry/1.18.0": {
+      "OpenTelemetry/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.18.0"
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.dll": {
+          "lib/net11.0/OpenTelemetry.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.dll": {
+          "lib/net11.0/OpenTelemetry.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "OpenTelemetry.Api/1.18.0": {
+      "OpenTelemetry.Api/1.22.0": {
         "type": "package",
         "compile": {
-          "lib/net10.0/OpenTelemetry.Api.dll": {
+          "lib/net11.0/OpenTelemetry.Api.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Api.dll": {
+          "lib/net11.0/OpenTelemetry.Api.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "OpenTelemetry.Api.ProviderBuilderExtensions/1.18.0": {
+      "OpenTelemetry.Api.ProviderBuilderExtensions/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry.Api": "1.18.0"
+          "OpenTelemetry.Api": "1.22.0"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
+          "lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
+          "lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.18.0": {
+      "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry": "1.18.0"
+          "OpenTelemetry": "1.22.0"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
+          "lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
+          "lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "OpenTelemetry.Extensions.Hosting/1.18.0": {
+      "OpenTelemetry.Extensions.Hosting/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry": "1.18.0"
+          "OpenTelemetry": "1.22.0"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.Extensions.Hosting.dll": {
+          "lib/net11.0/OpenTelemetry.Extensions.Hosting.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Extensions.Hosting.dll": {
+          "lib/net11.0/OpenTelemetry.Extensions.Hosting.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "OpenTelemetry.Instrumentation.AspNetCore/1.18.0": {
+      "OpenTelemetry.Instrumentation.AspNetCore/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry.Api.ProviderBuilderExtensions": "[1.18.0, 2.0.0)"
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "[1.22.0, 2.0.0)"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
+          "lib/net11.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
+          "lib/net11.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
@@ -484,39 +483,39 @@
           "Microsoft.AspNetCore.App"
         ]
       },
-      "OpenTelemetry.Instrumentation.Http/1.18.0": {
+      "OpenTelemetry.Instrumentation.Http/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry.Api.ProviderBuilderExtensions": "[1.18.0, 2.0.0)"
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "[1.22.0, 2.0.0)"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.Http.dll": {
+          "lib/net11.0/OpenTelemetry.Instrumentation.Http.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.Http.dll": {
+          "lib/net11.0/OpenTelemetry.Instrumentation.Http.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "OpenTelemetry.Instrumentation.Runtime/1.18.0": {
+      "OpenTelemetry.Instrumentation.Runtime/1.22.0": {
         "type": "package",
         "dependencies": {
-          "OpenTelemetry.Api": "[1.18.0, 2.0.0)"
+          "OpenTelemetry.Api": "[1.22.0, 2.0.0)"
         },
         "compile": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.Runtime.dll": {
+          "lib/net11.0/OpenTelemetry.Instrumentation.Runtime.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         },
         "runtime": {
-          "lib/net10.0/OpenTelemetry.Instrumentation.Runtime.dll": {
+          "lib/net11.0/OpenTelemetry.Instrumentation.Runtime.dll": {
             "related": ".dll.sigstore.json;.xml"
           }
         }
       },
-      "Polly.Core/8.4.2": {
+      "Polly.Core/8.7.0": {
         "type": "package",
         "compile": {
           "lib/net8.0/Polly.Core.dll": {
@@ -529,10 +528,10 @@
           }
         }
       },
-      "Polly.Extensions/8.4.2": {
+      "Polly.Extensions/8.7.0": {
         "type": "package",
         "dependencies": {
-          "Polly.Core": "8.4.2"
+          "Polly.Core": "8.7.0"
         },
         "compile": {
           "lib/net8.0/Polly.Extensions.dll": {
@@ -545,10 +544,10 @@
           }
         }
       },
-      "Polly.RateLimiting/8.4.2": {
+      "Polly.RateLimiting/8.7.0": {
         "type": "package",
         "dependencies": {
-          "Polly.Core": "8.4.2"
+          "Polly.Core": "8.7.0"
         },
         "compile": {
           "lib/net8.0/Polly.RateLimiting.dll": {
@@ -635,10 +634,10 @@
         "microsoft.aspnetcore.authentication.jwtbearer.nuspec"
       ]
     },
-    "Microsoft.AspNetCore.OpenApi/11.0.0": {
-      "sha512": "B5nHzRjpd5BhKN1ijqc2X4QVuQCCbQAWL/q3wpJgUBZou60IT0wgi1eiU3fF/DAj21RgBHXYAVNCV/AJ9y1GKw==",
+    "Microsoft.AspNetCore.OpenApi/11.0.1": {
+      "sha512": "irgiFC7FDQQ9vCesP2UCAeg1KnaPEzLxiQEvKhMUAAwVvac6DEewMzMegTIzspRn0GntGTBg8TSXb+dwzDOWnw==",
       "type": "package",
-      "path": "microsoft.aspnetcore.openapi/11.0.0",
+      "path": "microsoft.aspnetcore.openapi/11.0.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -649,7 +648,7 @@
         "build/Microsoft.AspNetCore.OpenApi.targets",
         "lib/net11.0/Microsoft.AspNetCore.OpenApi.dll",
         "lib/net11.0/Microsoft.AspNetCore.OpenApi.xml",
-        "microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
+        "microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512",
         "microsoft.aspnetcore.openapi.nuspec"
       ]
     },
@@ -684,19 +683,19 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Microsoft.Extensions.AmbientMetadata.Application/10.10.0": {
-      "sha512": "Sa4xD2ab5yNRJYt4piS05C9b5Gpd1G3TZpvVJFgHyqLYdRThUNLcLHpREI4yjkmElCjHXoPcF+SHUim9cZ8cvQ==",
+    "Microsoft.Extensions.AmbientMetadata.Application/11.1.0": {
+      "sha512": "B1SOsjgqDmfUDdR17zncHrMdoMronwrp0gA1/T3YwCEkCI9lLqmb6Q8J5I3PVkdmwineo8upIN1b/GQZmFQGFw==",
       "type": "package",
-      "path": "microsoft.extensions.ambientmetadata.application/10.10.0",
+      "path": "microsoft.extensions.ambientmetadata.application/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.AmbientMetadata.Application.targets",
-        "buildTransitive/net8.0/_._",
         "lib/net10.0/Microsoft.Extensions.AmbientMetadata.Application.dll",
         "lib/net10.0/Microsoft.Extensions.AmbientMetadata.Application.xml",
+        "lib/net11.0/Microsoft.Extensions.AmbientMetadata.Application.dll",
+        "lib/net11.0/Microsoft.Extensions.AmbientMetadata.Application.xml",
         "lib/net462/Microsoft.Extensions.AmbientMetadata.Application.dll",
         "lib/net462/Microsoft.Extensions.AmbientMetadata.Application.xml",
         "lib/net8.0/Microsoft.Extensions.AmbientMetadata.Application.dll",
@@ -705,14 +704,14 @@
         "lib/net9.0/Microsoft.Extensions.AmbientMetadata.Application.xml",
         "lib/netstandard2.0/Microsoft.Extensions.AmbientMetadata.Application.dll",
         "lib/netstandard2.0/Microsoft.Extensions.AmbientMetadata.Application.xml",
-        "microsoft.extensions.ambientmetadata.application.10.10.0.nupkg.sha512",
+        "microsoft.extensions.ambientmetadata.application.11.1.0.nupkg.sha512",
         "microsoft.extensions.ambientmetadata.application.nuspec"
       ]
     },
-    "Microsoft.Extensions.Compliance.Abstractions/10.10.0": {
-      "sha512": "Sh3ujDRJpCMNY4x+43ljCROt4qBOoWfsL8l816RPYZS1S+Tw277r5002rbB15Sh6hFcCT8mGYBO7NtpfSYrQ0Q==",
+    "Microsoft.Extensions.Compliance.Abstractions/11.1.0": {
+      "sha512": "7dwf+1jIu8UhUDTfalHKus+s2X6Vt1aA/3SrGTaKsk1ArGWXOMgCld4tIjr2Sn2iJm/8QQX4ytQQotxx7mk8Sg==",
       "type": "package",
-      "path": "microsoft.extensions.compliance.abstractions/10.10.0",
+      "path": "microsoft.extensions.compliance.abstractions/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -720,29 +719,56 @@
         "README.md",
         "lib/net10.0/Microsoft.Extensions.Compliance.Abstractions.dll",
         "lib/net10.0/Microsoft.Extensions.Compliance.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.Compliance.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.Compliance.Abstractions.xml",
         "lib/net8.0/Microsoft.Extensions.Compliance.Abstractions.dll",
         "lib/net8.0/Microsoft.Extensions.Compliance.Abstractions.xml",
         "lib/net9.0/Microsoft.Extensions.Compliance.Abstractions.dll",
         "lib/net9.0/Microsoft.Extensions.Compliance.Abstractions.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Compliance.Abstractions.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Compliance.Abstractions.xml",
-        "microsoft.extensions.compliance.abstractions.10.10.0.nupkg.sha512",
+        "microsoft.extensions.compliance.abstractions.11.1.0.nupkg.sha512",
         "microsoft.extensions.compliance.abstractions.nuspec"
       ]
     },
-    "Microsoft.Extensions.DependencyInjection.AutoActivation/10.10.0": {
-      "sha512": "AJ2lFnzzJkN2ZRvfPBKQ5k3EJFkhmsm1tEhWzK58KsxU+WK3GVOh/5WHUhQ56TWjnxGZCGgr0+U1QUuJ4rJVuA==",
+    "Microsoft.Extensions.Compliance.Redaction/11.1.0": {
+      "sha512": "TMBdIPl82B2p68k2tXsl28fKirB/lmmw7IfP0b+03xV2FDJg+z2Wj32FB4QIBdST11O05hb8iN0ZwsLEWyx+sA==",
       "type": "package",
-      "path": "microsoft.extensions.dependencyinjection.autoactivation/10.10.0",
+      "path": "microsoft.extensions.compliance.redaction/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.DependencyInjection.AutoActivation.targets",
-        "buildTransitive/net8.0/_._",
+        "lib/net10.0/Microsoft.Extensions.Compliance.Redaction.dll",
+        "lib/net10.0/Microsoft.Extensions.Compliance.Redaction.xml",
+        "lib/net11.0/Microsoft.Extensions.Compliance.Redaction.dll",
+        "lib/net11.0/Microsoft.Extensions.Compliance.Redaction.xml",
+        "lib/net462/Microsoft.Extensions.Compliance.Redaction.dll",
+        "lib/net462/Microsoft.Extensions.Compliance.Redaction.xml",
+        "lib/net8.0/Microsoft.Extensions.Compliance.Redaction.dll",
+        "lib/net8.0/Microsoft.Extensions.Compliance.Redaction.xml",
+        "lib/net9.0/Microsoft.Extensions.Compliance.Redaction.dll",
+        "lib/net9.0/Microsoft.Extensions.Compliance.Redaction.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Compliance.Redaction.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Compliance.Redaction.xml",
+        "microsoft.extensions.compliance.redaction.11.1.0.nupkg.sha512",
+        "microsoft.extensions.compliance.redaction.nuspec"
+      ]
+    },
+    "Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0": {
+      "sha512": "snnCfxbbmfJPPk3pyhaLNkjQKyaZCf8d8QC4gkJpPr4aOmh/9uHqS6SSCvFcbzzpm+O+iAwcy82/91eyeVbBwQ==",
+      "type": "package",
+      "path": "microsoft.extensions.dependencyinjection.autoactivation/11.1.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "README.md",
         "lib/net10.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll",
         "lib/net10.0/Microsoft.Extensions.DependencyInjection.AutoActivation.xml",
+        "lib/net11.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll",
+        "lib/net11.0/Microsoft.Extensions.DependencyInjection.AutoActivation.xml",
         "lib/net462/Microsoft.Extensions.DependencyInjection.AutoActivation.dll",
         "lib/net462/Microsoft.Extensions.DependencyInjection.AutoActivation.xml",
         "lib/net8.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll",
@@ -751,23 +777,23 @@
         "lib/net9.0/Microsoft.Extensions.DependencyInjection.AutoActivation.xml",
         "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll",
         "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.AutoActivation.xml",
-        "microsoft.extensions.dependencyinjection.autoactivation.10.10.0.nupkg.sha512",
+        "microsoft.extensions.dependencyinjection.autoactivation.11.1.0.nupkg.sha512",
         "microsoft.extensions.dependencyinjection.autoactivation.nuspec"
       ]
     },
-    "Microsoft.Extensions.Diagnostics.ExceptionSummarization/10.10.0": {
-      "sha512": "/6C1XjuRYRXst3QUoFnQdL0Q2ZihDlxr8PQ4jei8MyjVRZEGFg+le6N90d/CdpdgIbDz/h8JIKY1psACYDhPRQ==",
+    "Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0": {
+      "sha512": "6E2nXUjeEE90Q4LqXcFJydB84bCBld0Agef7eWQGp9uJW2qW5gxwSU7zGlYilOSeaW6VRUB/a0G18BhAIMBFQA==",
       "type": "package",
-      "path": "microsoft.extensions.diagnostics.exceptionsummarization/10.10.0",
+      "path": "microsoft.extensions.diagnostics.exceptionsummarization/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.Diagnostics.ExceptionSummarization.targets",
-        "buildTransitive/net8.0/_._",
         "lib/net10.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll",
         "lib/net10.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.xml",
+        "lib/net11.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll",
+        "lib/net11.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.xml",
         "lib/net462/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll",
         "lib/net462/Microsoft.Extensions.Diagnostics.ExceptionSummarization.xml",
         "lib/net8.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll",
@@ -776,23 +802,23 @@
         "lib/net9.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.xml",
-        "microsoft.extensions.diagnostics.exceptionsummarization.10.10.0.nupkg.sha512",
+        "microsoft.extensions.diagnostics.exceptionsummarization.11.1.0.nupkg.sha512",
         "microsoft.extensions.diagnostics.exceptionsummarization.nuspec"
       ]
     },
-    "Microsoft.Extensions.Http.Diagnostics/10.10.0": {
-      "sha512": "yt9uQJSwh3hJag5NSDGEyWFbPKHaYem0w17TlSgv533NP8Kn56c5si870grJWGSL7aQyeUqxfKvDZxZpFaQUhw==",
+    "Microsoft.Extensions.Http.Diagnostics/11.1.0": {
+      "sha512": "LD5WE/vKCthno8R/CYTaNwdZEGNJAOygQtyVpwa3Zg8GkYuCreonVphFVDff3yxRdR7kMOg53PocFQG+KSH4bw==",
       "type": "package",
-      "path": "microsoft.extensions.http.diagnostics/10.10.0",
+      "path": "microsoft.extensions.http.diagnostics/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.Http.Diagnostics.targets",
-        "buildTransitive/net8.0/_._",
         "lib/net10.0/Microsoft.Extensions.Http.Diagnostics.dll",
         "lib/net10.0/Microsoft.Extensions.Http.Diagnostics.xml",
+        "lib/net11.0/Microsoft.Extensions.Http.Diagnostics.dll",
+        "lib/net11.0/Microsoft.Extensions.Http.Diagnostics.xml",
         "lib/net462/Microsoft.Extensions.Http.Diagnostics.dll",
         "lib/net462/Microsoft.Extensions.Http.Diagnostics.xml",
         "lib/net8.0/Microsoft.Extensions.Http.Diagnostics.dll",
@@ -801,24 +827,25 @@
         "lib/net9.0/Microsoft.Extensions.Http.Diagnostics.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Http.Diagnostics.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Http.Diagnostics.xml",
-        "microsoft.extensions.http.diagnostics.10.10.0.nupkg.sha512",
+        "microsoft.extensions.http.diagnostics.11.1.0.nupkg.sha512",
         "microsoft.extensions.http.diagnostics.nuspec"
       ]
     },
-    "Microsoft.Extensions.Http.Resilience/10.10.0": {
-      "sha512": "KZw4jCU4RxHwjOXS7BUal3CnaupEJdGkJ9tPzE1Y2CR5x6IHMuxc6vNNWDiFIlnMa1TKGkta/Dfz3DQiFF1fxQ==",
+    "Microsoft.Extensions.Http.Resilience/11.1.0": {
+      "sha512": "YUiWYdv039kKPqCg2fT7GLvZyMomgTREdlNCALK+Bqh0jlvioLqVqmqgZ4IVk/mE2bMCO5kdgRRiK0u8DeA7Gg==",
       "type": "package",
-      "path": "microsoft.extensions.http.resilience/10.10.0",
+      "path": "microsoft.extensions.http.resilience/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.Http.Resilience.net462.targets",
         "buildTransitive/net462/Microsoft.Extensions.Http.Resilience.targets",
         "buildTransitive/net8.0/Microsoft.Extensions.Http.Resilience.targets",
         "lib/net10.0/Microsoft.Extensions.Http.Resilience.dll",
         "lib/net10.0/Microsoft.Extensions.Http.Resilience.xml",
+        "lib/net11.0/Microsoft.Extensions.Http.Resilience.dll",
+        "lib/net11.0/Microsoft.Extensions.Http.Resilience.xml",
         "lib/net462/Microsoft.Extensions.Http.Resilience.dll",
         "lib/net462/Microsoft.Extensions.Http.Resilience.xml",
         "lib/net8.0/Microsoft.Extensions.Http.Resilience.dll",
@@ -827,23 +854,23 @@
         "lib/net9.0/Microsoft.Extensions.Http.Resilience.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Http.Resilience.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Http.Resilience.xml",
-        "microsoft.extensions.http.resilience.10.10.0.nupkg.sha512",
+        "microsoft.extensions.http.resilience.11.1.0.nupkg.sha512",
         "microsoft.extensions.http.resilience.nuspec"
       ]
     },
-    "Microsoft.Extensions.Resilience/10.10.0": {
-      "sha512": "aYIiuCSqsIqpaqya2JchArkaWibMhiXTNj4+wkjv0s7A/Uy1dvc4MsCPTOtvOU3ffz0+vYRHi7GHcXqynZfdbQ==",
+    "Microsoft.Extensions.Resilience/11.1.0": {
+      "sha512": "x1cqPwlNmskapJbukwyVissA/RlNU/34pv2JwRpVRHUnmYXOsmd8SKF0Dz5Nl9mRehvP1hQcQjQlf4qCPAkIcA==",
       "type": "package",
-      "path": "microsoft.extensions.resilience/10.10.0",
+      "path": "microsoft.extensions.resilience/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.Resilience.targets",
-        "buildTransitive/net8.0/_._",
         "lib/net10.0/Microsoft.Extensions.Resilience.dll",
         "lib/net10.0/Microsoft.Extensions.Resilience.xml",
+        "lib/net11.0/Microsoft.Extensions.Resilience.dll",
+        "lib/net11.0/Microsoft.Extensions.Resilience.xml",
         "lib/net462/Microsoft.Extensions.Resilience.dll",
         "lib/net462/Microsoft.Extensions.Resilience.xml",
         "lib/net8.0/Microsoft.Extensions.Resilience.dll",
@@ -852,14 +879,14 @@
         "lib/net9.0/Microsoft.Extensions.Resilience.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Resilience.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Resilience.xml",
-        "microsoft.extensions.resilience.10.10.0.nupkg.sha512",
+        "microsoft.extensions.resilience.11.1.0.nupkg.sha512",
         "microsoft.extensions.resilience.nuspec"
       ]
     },
-    "Microsoft.Extensions.ServiceDiscovery/10.10.0": {
-      "sha512": "YdTl+XNxLiy8OYCFsYuSKkTGE9VyBaJlL+hlN+g9fSLwn77z37mkkdsjMnw3JhUZLd5nHotl9yQMI4s57FX1Dw==",
+    "Microsoft.Extensions.ServiceDiscovery/11.1.0": {
+      "sha512": "YQqo4Vdoe/8XOljFwnMqAougMH4OmaqSQbyZzG/1n3Zz/RpgVJX4K5yPKIXAS3poGDkX8SHeTTSGc/Ky/jhFcw==",
       "type": "package",
-      "path": "microsoft.extensions.servicediscovery/10.10.0",
+      "path": "microsoft.extensions.servicediscovery/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -867,6 +894,8 @@
         "README.md",
         "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.dll",
         "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.xml",
+        "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.dll",
+        "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.xml",
         "lib/net462/Microsoft.Extensions.ServiceDiscovery.dll",
         "lib/net462/Microsoft.Extensions.ServiceDiscovery.xml",
         "lib/net8.0/Microsoft.Extensions.ServiceDiscovery.dll",
@@ -875,14 +904,14 @@
         "lib/net9.0/Microsoft.Extensions.ServiceDiscovery.xml",
         "lib/netstandard2.0/Microsoft.Extensions.ServiceDiscovery.dll",
         "lib/netstandard2.0/Microsoft.Extensions.ServiceDiscovery.xml",
-        "microsoft.extensions.servicediscovery.10.10.0.nupkg.sha512",
+        "microsoft.extensions.servicediscovery.11.1.0.nupkg.sha512",
         "microsoft.extensions.servicediscovery.nuspec"
       ]
     },
-    "Microsoft.Extensions.ServiceDiscovery.Abstractions/10.10.0": {
-      "sha512": "4zhzINrA/ChIzU47J5EaJdVenCJvSXpcNPo7arvTXy8VrUijkjWqOksBSdoxTmlpSo1XBK/H4pKoNbNdLL4n1w==",
+    "Microsoft.Extensions.ServiceDiscovery.Abstractions/11.1.0": {
+      "sha512": "ESf8XfqLMMMwSTl67sWdjHtyY8m9vrX8urCirhm1Ew8qaAWs2cYuCFTkaLwyJfMy9K4ikXc+BumAeCMF04tNIg==",
       "type": "package",
-      "path": "microsoft.extensions.servicediscovery.abstractions/10.10.0",
+      "path": "microsoft.extensions.servicediscovery.abstractions/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -890,6 +919,8 @@
         "README.md",
         "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll",
         "lib/net10.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.xml",
         "lib/net462/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll",
         "lib/net462/Microsoft.Extensions.ServiceDiscovery.Abstractions.xml",
         "lib/net8.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll",
@@ -898,23 +929,23 @@
         "lib/net9.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.xml",
         "lib/netstandard2.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.dll",
         "lib/netstandard2.0/Microsoft.Extensions.ServiceDiscovery.Abstractions.xml",
-        "microsoft.extensions.servicediscovery.abstractions.10.10.0.nupkg.sha512",
+        "microsoft.extensions.servicediscovery.abstractions.11.1.0.nupkg.sha512",
         "microsoft.extensions.servicediscovery.abstractions.nuspec"
       ]
     },
-    "Microsoft.Extensions.Telemetry/10.10.0": {
-      "sha512": "GeJofTliWSVoYAeTfRbnp+TaOUl502yZIcZ+qHFiyOoAIzwTk12eKypnSR9uN2oiHgGW32Y0XN1i+VaQizl0IQ==",
+    "Microsoft.Extensions.Telemetry/11.1.0": {
+      "sha512": "bkoAv0zahmF18r8xNStTf3TI4UmNFvaQvUZ1IDVITp7yDj0fY36mB1LT+Nr/YoXUpZB+/lS73gg1fNj+BxxxEg==",
       "type": "package",
-      "path": "microsoft.extensions.telemetry/10.10.0",
+      "path": "microsoft.extensions.telemetry/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "README.md",
-        "buildTransitive/net462/Microsoft.Extensions.Telemetry.targets",
-        "buildTransitive/net8.0/_._",
         "lib/net10.0/Microsoft.Extensions.Telemetry.dll",
         "lib/net10.0/Microsoft.Extensions.Telemetry.xml",
+        "lib/net11.0/Microsoft.Extensions.Telemetry.dll",
+        "lib/net11.0/Microsoft.Extensions.Telemetry.xml",
         "lib/net462/Microsoft.Extensions.Telemetry.dll",
         "lib/net462/Microsoft.Extensions.Telemetry.xml",
         "lib/net8.0/Microsoft.Extensions.Telemetry.dll",
@@ -923,14 +954,14 @@
         "lib/net9.0/Microsoft.Extensions.Telemetry.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Telemetry.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Telemetry.xml",
-        "microsoft.extensions.telemetry.10.10.0.nupkg.sha512",
+        "microsoft.extensions.telemetry.11.1.0.nupkg.sha512",
         "microsoft.extensions.telemetry.nuspec"
       ]
     },
-    "Microsoft.Extensions.Telemetry.Abstractions/10.10.0": {
-      "sha512": "I76SAZ95I5lYh4whVZvLpKhpvHI1o21FfGqiASU85GtIVA4ULv+TVIE5+swKhnC63+xI4XjCcIWa9LbyR3pFNw==",
+    "Microsoft.Extensions.Telemetry.Abstractions/11.1.0": {
+      "sha512": "7DNtZVxihWDdqE8pXrD1T/lZ5o49rv1u12wdD+Jv/PIRDfE5nA6UCFk6PUwH2/gdZAv3QIciSZEI/PTEwBxZxQ==",
       "type": "package",
-      "path": "microsoft.extensions.telemetry.abstractions/10.10.0",
+      "path": "microsoft.extensions.telemetry.abstractions/11.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -945,6 +976,8 @@
         "buildTransitive/net8.0/Microsoft.Extensions.Telemetry.Abstractions.targets",
         "lib/net10.0/Microsoft.Extensions.Telemetry.Abstractions.dll",
         "lib/net10.0/Microsoft.Extensions.Telemetry.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.Telemetry.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.Telemetry.Abstractions.xml",
         "lib/net462/Microsoft.Extensions.Telemetry.Abstractions.dll",
         "lib/net462/Microsoft.Extensions.Telemetry.Abstractions.xml",
         "lib/net8.0/Microsoft.Extensions.Telemetry.Abstractions.dll",
@@ -953,7 +986,7 @@
         "lib/net9.0/Microsoft.Extensions.Telemetry.Abstractions.xml",
         "lib/netstandard2.0/Microsoft.Extensions.Telemetry.Abstractions.dll",
         "lib/netstandard2.0/Microsoft.Extensions.Telemetry.Abstractions.xml",
-        "microsoft.extensions.telemetry.abstractions.10.10.0.nupkg.sha512",
+        "microsoft.extensions.telemetry.abstractions.11.1.0.nupkg.sha512",
         "microsoft.extensions.telemetry.abstractions.nuspec"
       ]
     },
@@ -1131,10 +1164,10 @@
         "microsoft.openapi.nuspec"
       ]
     },
-    "OpenTelemetry/1.18.0": {
-      "sha512": "13AKxycK+olOLe061MjliPTNBR/DUkjyRr0b9zwUhKyMjFS8lXS7G31R85rkbM55up2YFmdykWdAw2giBDJpiQ==",
+    "OpenTelemetry/1.22.0": {
+      "sha512": "2If8d0CrCh4QP8xyYCt5vqP/fgtNB6aTAbT/nmsCO05YrP0WTMY1rSSE/BoQR52O3c7cwIPuTb85XQzvHrgtDw==",
       "type": "package",
-      "path": "opentelemetry/1.18.0",
+      "path": "opentelemetry/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1144,15 +1177,12 @@
         "lib/net10.0/OpenTelemetry.dll",
         "lib/net10.0/OpenTelemetry.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.xml",
+        "lib/net11.0/OpenTelemetry.dll",
+        "lib/net11.0/OpenTelemetry.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.xml",
         "lib/net462/OpenTelemetry.dll",
         "lib/net462/OpenTelemetry.dll.sigstore.json",
         "lib/net462/OpenTelemetry.xml",
-        "lib/net8.0/OpenTelemetry.dll",
-        "lib/net8.0/OpenTelemetry.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.xml",
-        "lib/net9.0/OpenTelemetry.dll",
-        "lib/net9.0/OpenTelemetry.dll.sigstore.json",
-        "lib/net9.0/OpenTelemetry.xml",
         "lib/netstandard2.0/OpenTelemetry.dll",
         "lib/netstandard2.0/OpenTelemetry.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.xml",
@@ -1160,14 +1190,14 @@
         "lib/netstandard2.1/OpenTelemetry.dll.sigstore.json",
         "lib/netstandard2.1/OpenTelemetry.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.1.18.0.nupkg.sha512",
+        "opentelemetry.1.22.0.nupkg.sha512",
         "opentelemetry.nuspec"
       ]
     },
-    "OpenTelemetry.Api/1.18.0": {
-      "sha512": "Dhzm5oughIY9EWckt2J1yXcEbXpki5WCL2q7prJoYxzH6C7jdkfGtPMTkUVZZ4AhjJKzQnlC+kLSIlmIVwC4Vw==",
+    "OpenTelemetry.Api/1.22.0": {
+      "sha512": "jwdJu1EkhXpWXtWGrCXR+/pfp0LgmDnuozKYBrf4qzq89ZMTcCLArMRV0AaNipOv418bSJPIxZlN7fNYNSMQVw==",
       "type": "package",
-      "path": "opentelemetry.api/1.18.0",
+      "path": "opentelemetry.api/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1177,27 +1207,24 @@
         "lib/net10.0/OpenTelemetry.Api.dll",
         "lib/net10.0/OpenTelemetry.Api.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Api.xml",
+        "lib/net11.0/OpenTelemetry.Api.dll",
+        "lib/net11.0/OpenTelemetry.Api.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Api.xml",
         "lib/net462/OpenTelemetry.Api.dll",
         "lib/net462/OpenTelemetry.Api.dll.sigstore.json",
         "lib/net462/OpenTelemetry.Api.xml",
-        "lib/net8.0/OpenTelemetry.Api.dll",
-        "lib/net8.0/OpenTelemetry.Api.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Api.xml",
-        "lib/net9.0/OpenTelemetry.Api.dll",
-        "lib/net9.0/OpenTelemetry.Api.dll.sigstore.json",
-        "lib/net9.0/OpenTelemetry.Api.xml",
         "lib/netstandard2.0/OpenTelemetry.Api.dll",
         "lib/netstandard2.0/OpenTelemetry.Api.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Api.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.api.1.18.0.nupkg.sha512",
+        "opentelemetry.api.1.22.0.nupkg.sha512",
         "opentelemetry.api.nuspec"
       ]
     },
-    "OpenTelemetry.Api.ProviderBuilderExtensions/1.18.0": {
-      "sha512": "io6A6PJFp3vIObRGf6oPjdHsdglkinXt/0SpTDJHrVnsLxUtOzwh/QwTsnhBJ43wJ6QcGMkyNzsSSY8XEB1Q5Q==",
+    "OpenTelemetry.Api.ProviderBuilderExtensions/1.22.0": {
+      "sha512": "pHPXlxF2+beanv9Nvt0YwxLxWNojQ22wiPnXFbd0MG3QyV8sw5V0TdiFdRySobaAu1X2i5m89+TMCx9zQ/EeVA==",
       "type": "package",
-      "path": "opentelemetry.api.providerbuilderextensions/1.18.0",
+      "path": "opentelemetry.api.providerbuilderextensions/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1207,27 +1234,24 @@
         "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll",
         "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.xml",
+        "lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll",
+        "lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.xml",
         "lib/net462/OpenTelemetry.Api.ProviderBuilderExtensions.dll",
         "lib/net462/OpenTelemetry.Api.ProviderBuilderExtensions.dll.sigstore.json",
         "lib/net462/OpenTelemetry.Api.ProviderBuilderExtensions.xml",
-        "lib/net8.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll",
-        "lib/net8.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Api.ProviderBuilderExtensions.xml",
-        "lib/net9.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll",
-        "lib/net9.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll.sigstore.json",
-        "lib/net9.0/OpenTelemetry.Api.ProviderBuilderExtensions.xml",
         "lib/netstandard2.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll",
         "lib/netstandard2.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Api.ProviderBuilderExtensions.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.api.providerbuilderextensions.1.18.0.nupkg.sha512",
+        "opentelemetry.api.providerbuilderextensions.1.22.0.nupkg.sha512",
         "opentelemetry.api.providerbuilderextensions.nuspec"
       ]
     },
-    "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.18.0": {
-      "sha512": "Et3WAviooKGObZjUZN8d6eTsdJs1YM3ZoN+KlWSAHksTmHG1nyGi9XGo2wb0fkFMWK0g80FOPdR1njg52Dm+aw==",
+    "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.22.0": {
+      "sha512": "sSj6QVRBSBfpMJXjJFJRJPr42YInUSXJz2jyFqTpVwM1EOdwOwxblFOoXqqyZYgyxd8FDwShhmarBbLeW1nyxw==",
       "type": "package",
-      "path": "opentelemetry.exporter.opentelemetryprotocol/1.18.0",
+      "path": "opentelemetry.exporter.opentelemetryprotocol/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1237,15 +1261,12 @@
         "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll",
         "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
+        "lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll",
+        "lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
         "lib/net462/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll",
         "lib/net462/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
         "lib/net462/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
-        "lib/net8.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll",
-        "lib/net8.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
-        "lib/net9.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll",
-        "lib/net9.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
-        "lib/net9.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
         "lib/netstandard2.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll",
         "lib/netstandard2.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
@@ -1253,14 +1274,14 @@
         "lib/netstandard2.1/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll.sigstore.json",
         "lib/netstandard2.1/OpenTelemetry.Exporter.OpenTelemetryProtocol.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.exporter.opentelemetryprotocol.1.18.0.nupkg.sha512",
+        "opentelemetry.exporter.opentelemetryprotocol.1.22.0.nupkg.sha512",
         "opentelemetry.exporter.opentelemetryprotocol.nuspec"
       ]
     },
-    "OpenTelemetry.Extensions.Hosting/1.18.0": {
-      "sha512": "u+JMA82H65MKwMvd2qUpL8C2qE4Jux2nvX9hmy036UK/Apv2YyIRYCttF/vlX6nMPcAKI8BXkscmL4QG3C69fw==",
+    "OpenTelemetry.Extensions.Hosting/1.22.0": {
+      "sha512": "carHs4AXV6LbGN0R72tV3nEuwGCg5E4oxfPLbroijAF2CXq2+aXnmJG85/9sV78s3vW+Dc3x85zdwlQbJ9TWXg==",
       "type": "package",
-      "path": "opentelemetry.extensions.hosting/1.18.0",
+      "path": "opentelemetry.extensions.hosting/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1270,27 +1291,24 @@
         "lib/net10.0/OpenTelemetry.Extensions.Hosting.dll",
         "lib/net10.0/OpenTelemetry.Extensions.Hosting.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Extensions.Hosting.xml",
+        "lib/net11.0/OpenTelemetry.Extensions.Hosting.dll",
+        "lib/net11.0/OpenTelemetry.Extensions.Hosting.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Extensions.Hosting.xml",
         "lib/net462/OpenTelemetry.Extensions.Hosting.dll",
         "lib/net462/OpenTelemetry.Extensions.Hosting.dll.sigstore.json",
         "lib/net462/OpenTelemetry.Extensions.Hosting.xml",
-        "lib/net8.0/OpenTelemetry.Extensions.Hosting.dll",
-        "lib/net8.0/OpenTelemetry.Extensions.Hosting.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Extensions.Hosting.xml",
-        "lib/net9.0/OpenTelemetry.Extensions.Hosting.dll",
-        "lib/net9.0/OpenTelemetry.Extensions.Hosting.dll.sigstore.json",
-        "lib/net9.0/OpenTelemetry.Extensions.Hosting.xml",
         "lib/netstandard2.0/OpenTelemetry.Extensions.Hosting.dll",
         "lib/netstandard2.0/OpenTelemetry.Extensions.Hosting.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Extensions.Hosting.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.extensions.hosting.1.18.0.nupkg.sha512",
+        "opentelemetry.extensions.hosting.1.22.0.nupkg.sha512",
         "opentelemetry.extensions.hosting.nuspec"
       ]
     },
-    "OpenTelemetry.Instrumentation.AspNetCore/1.18.0": {
-      "sha512": "hBiMXE/CGIAHUOpi0gScNkjHB0L9XbCin5lZObL+dMBl4OmpndnHgxP3JZDnnGtU6qOzdeh8TYUV9f6Jgmmhlw==",
+    "OpenTelemetry.Instrumentation.AspNetCore/1.22.0": {
+      "sha512": "iQNbF/bs5Ra6ty8w+D5IZ6yaSIErt/pNxTbHVBTH9vX1ba7TYCZ5FdHbYtG50XH5DFad3PRQe/VSFiZ3Us0zpg==",
       "type": "package",
-      "path": "opentelemetry.instrumentation.aspnetcore/1.18.0",
+      "path": "opentelemetry.instrumentation.aspnetcore/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1299,21 +1317,21 @@
         "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll",
         "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.xml",
-        "lib/net8.0/OpenTelemetry.Instrumentation.AspNetCore.dll",
-        "lib/net8.0/OpenTelemetry.Instrumentation.AspNetCore.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Instrumentation.AspNetCore.xml",
+        "lib/net11.0/OpenTelemetry.Instrumentation.AspNetCore.dll",
+        "lib/net11.0/OpenTelemetry.Instrumentation.AspNetCore.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Instrumentation.AspNetCore.xml",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.AspNetCore.dll",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.AspNetCore.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.AspNetCore.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.instrumentation.aspnetcore.1.18.0.nupkg.sha512",
+        "opentelemetry.instrumentation.aspnetcore.1.22.0.nupkg.sha512",
         "opentelemetry.instrumentation.aspnetcore.nuspec"
       ]
     },
-    "OpenTelemetry.Instrumentation.Http/1.18.0": {
-      "sha512": "/X57peOOa4a+9V4DSVXbuIWdsAxmU5gsxw8lu+gJU0zuewsYhC9f6qdm8GEW0VvqG9e+gxn0HdVR5G3YHcWDTw==",
+    "OpenTelemetry.Instrumentation.Http/1.22.0": {
+      "sha512": "FV25aCegveLIbNT7RvOJeq1+CvwmEYTMFJr+OPAw9+6WS+y/LuV6GOTfAqxp4yVDkrKx/VVuLqD4uPV6IwaznQ==",
       "type": "package",
-      "path": "opentelemetry.instrumentation.http/1.18.0",
+      "path": "opentelemetry.instrumentation.http/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1322,24 +1340,24 @@
         "lib/net10.0/OpenTelemetry.Instrumentation.Http.dll",
         "lib/net10.0/OpenTelemetry.Instrumentation.Http.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Instrumentation.Http.xml",
+        "lib/net11.0/OpenTelemetry.Instrumentation.Http.dll",
+        "lib/net11.0/OpenTelemetry.Instrumentation.Http.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Instrumentation.Http.xml",
         "lib/net462/OpenTelemetry.Instrumentation.Http.dll",
         "lib/net462/OpenTelemetry.Instrumentation.Http.dll.sigstore.json",
         "lib/net462/OpenTelemetry.Instrumentation.Http.xml",
-        "lib/net8.0/OpenTelemetry.Instrumentation.Http.dll",
-        "lib/net8.0/OpenTelemetry.Instrumentation.Http.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Instrumentation.Http.xml",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.Http.dll",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.Http.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.Http.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.instrumentation.http.1.18.0.nupkg.sha512",
+        "opentelemetry.instrumentation.http.1.22.0.nupkg.sha512",
         "opentelemetry.instrumentation.http.nuspec"
       ]
     },
-    "OpenTelemetry.Instrumentation.Runtime/1.18.0": {
-      "sha512": "McuXGjBJDL/Cown2PxfUQysK98MZG7ZDjO/IKUtaAx8t1m0PB0d+QtJC79RFTVipMhRIwjJiULNOp0OGfZbvwg==",
+    "OpenTelemetry.Instrumentation.Runtime/1.22.0": {
+      "sha512": "fHlOPP0ySrwQHKFtFC42j32z3CwkTXxDTpxLAQn6wN/SO+6rivh5SOgsJdqAFFIm1HpDFuI0VSSh/E+veighKA==",
       "type": "package",
-      "path": "opentelemetry.instrumentation.runtime/1.18.0",
+      "path": "opentelemetry.instrumentation.runtime/1.22.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1348,27 +1366,28 @@
         "lib/net10.0/OpenTelemetry.Instrumentation.Runtime.dll",
         "lib/net10.0/OpenTelemetry.Instrumentation.Runtime.dll.sigstore.json",
         "lib/net10.0/OpenTelemetry.Instrumentation.Runtime.xml",
+        "lib/net11.0/OpenTelemetry.Instrumentation.Runtime.dll",
+        "lib/net11.0/OpenTelemetry.Instrumentation.Runtime.dll.sigstore.json",
+        "lib/net11.0/OpenTelemetry.Instrumentation.Runtime.xml",
         "lib/net462/OpenTelemetry.Instrumentation.Runtime.dll",
         "lib/net462/OpenTelemetry.Instrumentation.Runtime.dll.sigstore.json",
         "lib/net462/OpenTelemetry.Instrumentation.Runtime.xml",
-        "lib/net8.0/OpenTelemetry.Instrumentation.Runtime.dll",
-        "lib/net8.0/OpenTelemetry.Instrumentation.Runtime.dll.sigstore.json",
-        "lib/net8.0/OpenTelemetry.Instrumentation.Runtime.xml",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.Runtime.dll",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.Runtime.dll.sigstore.json",
         "lib/netstandard2.0/OpenTelemetry.Instrumentation.Runtime.xml",
         "opentelemetry-icon-color.png",
-        "opentelemetry.instrumentation.runtime.1.18.0.nupkg.sha512",
+        "opentelemetry.instrumentation.runtime.1.22.0.nupkg.sha512",
         "opentelemetry.instrumentation.runtime.nuspec"
       ]
     },
-    "Polly.Core/8.4.2": {
-      "sha512": "BpE2I6HBYYA5tF0Vn4eoQOGYTYIK1BlF5EXVgkWGn3mqUUjbXAr13J6fZVbp7Q3epRR8yshacBMlsHMhpOiV3g==",
+    "Polly.Core/8.7.0": {
+      "sha512": "BS2t+nsBer16PIebCEPNBK5fgMisADQyRCd7K+BgkMWpFmSaiYE+rVVNpFhGRqUkJmNSLmw0uCNzHHWfgml28Q==",
       "type": "package",
-      "path": "polly.core/8.4.2",
+      "path": "polly.core/8.7.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
+        "LICENSE",
         "lib/net462/Polly.Core.dll",
         "lib/net462/Polly.Core.pdb",
         "lib/net462/Polly.Core.xml",
@@ -1386,17 +1405,18 @@
         "lib/netstandard2.0/Polly.Core.xml",
         "package-icon.png",
         "package-readme.md",
-        "polly.core.8.4.2.nupkg.sha512",
+        "polly.core.8.7.0.nupkg.sha512",
         "polly.core.nuspec"
       ]
     },
-    "Polly.Extensions/8.4.2": {
-      "sha512": "GZ9vRVmR0jV2JtZavt+pGUsQ1O1cuRKG7R7VOZI6ZDy9y6RNPvRvXK1tuS4ffUrv8L0FTea59oEuQzgS0R7zSA==",
+    "Polly.Extensions/8.7.0": {
+      "sha512": "qWLAolrrRkkmDRhQTWZRAxUWxoCmOvcTeFAb8DLEr/nroroq7zypWYvefX9W8h+gGIxRphB+DS0bXOohK8/rpA==",
       "type": "package",
-      "path": "polly.extensions/8.4.2",
+      "path": "polly.extensions/8.7.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
+        "LICENSE",
         "lib/net462/Polly.Extensions.dll",
         "lib/net462/Polly.Extensions.pdb",
         "lib/net462/Polly.Extensions.xml",
@@ -1414,17 +1434,18 @@
         "lib/netstandard2.0/Polly.Extensions.xml",
         "package-icon.png",
         "package-readme.md",
-        "polly.extensions.8.4.2.nupkg.sha512",
+        "polly.extensions.8.7.0.nupkg.sha512",
         "polly.extensions.nuspec"
       ]
     },
-    "Polly.RateLimiting/8.4.2": {
-      "sha512": "ehTImQ/eUyO07VYW2WvwSmU9rRH200SKJ/3jku9rOkyWE0A2JxNFmAVms8dSn49QLSjmjFRRSgfNyOgr/2PSmA==",
+    "Polly.RateLimiting/8.7.0": {
+      "sha512": "PjbRSHNc0nCKYW26tXRuvj6gNny4HJOa2MHm5cZocyULYaNoGXnl5Q8Q1qKZB25d82E95B5pFvL2Kz6Yjh27GA==",
       "type": "package",
-      "path": "polly.ratelimiting/8.4.2",
+      "path": "polly.ratelimiting/8.7.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
+        "LICENSE",
         "lib/net462/Polly.RateLimiting.dll",
         "lib/net462/Polly.RateLimiting.pdb",
         "lib/net462/Polly.RateLimiting.xml",
@@ -1442,7 +1463,7 @@
         "lib/netstandard2.0/Polly.RateLimiting.xml",
         "package-icon.png",
         "package-readme.md",
-        "polly.ratelimiting.8.4.2.nupkg.sha512",
+        "polly.ratelimiting.8.7.0.nupkg.sha512",
         "polly.ratelimiting.nuspec"
       ]
     },
@@ -1477,14 +1498,14 @@
     "net11.0": [
       "Konscious.Security.Cryptography.Argon2 >= 1.3.1",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 11.0.1",
-      "Microsoft.AspNetCore.OpenApi >= 11.0.0",
-      "Microsoft.Extensions.Http.Resilience >= 10.10.0",
-      "Microsoft.Extensions.ServiceDiscovery >= 10.10.0",
-      "OpenTelemetry.Exporter.OpenTelemetryProtocol >= 1.18.0",
-      "OpenTelemetry.Extensions.Hosting >= 1.18.0",
-      "OpenTelemetry.Instrumentation.AspNetCore >= 1.18.0",
-      "OpenTelemetry.Instrumentation.Http >= 1.18.0",
-      "OpenTelemetry.Instrumentation.Runtime >= 1.18.0"
+      "Microsoft.AspNetCore.OpenApi >= 11.0.1",
+      "Microsoft.Extensions.Http.Resilience >= 11.1.0",
+      "Microsoft.Extensions.ServiceDiscovery >= 11.1.0",
+      "OpenTelemetry.Exporter.OpenTelemetryProtocol >= 1.22.0",
+      "OpenTelemetry.Extensions.Hosting >= 1.22.0",
+      "OpenTelemetry.Instrumentation.AspNetCore >= 1.22.0",
+      "OpenTelemetry.Instrumentation.Http >= 1.22.0",
+      "OpenTelemetry.Instrumentation.Runtime >= 1.22.0"
     ]
   },
   "packageFolders": {
@@ -1494,11 +1515,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
+      "projectUniqueName": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
       "projectName": "BudgetCalculator.Server",
-      "projectPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
+      "projectPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\BudgetCalculator.Server.csproj",
       "packagesPath": "C:\\Users\\kanth\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kanth\\Documents\\TestProgrammingProjects\\BudgetCalculator\\BudgetCalculator.Server\\obj\\",
+      "outputPath": "C:\\Users\\kanth\\Documents\\Programming\\MyProjects\\BudgetCalculator\\BudgetCalculator.Server\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1549,35 +1570,35 @@
           },
           "Microsoft.AspNetCore.OpenApi": {
             "target": "Package",
-            "version": "[11.0.0, )"
+            "version": "[11.0.1, )"
           },
           "Microsoft.Extensions.Http.Resilience": {
             "target": "Package",
-            "version": "[10.10.0, )"
+            "version": "[11.1.0, )"
           },
           "Microsoft.Extensions.ServiceDiscovery": {
             "target": "Package",
-            "version": "[10.10.0, )"
+            "version": "[11.1.0, )"
           },
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": {
             "target": "Package",
-            "version": "[1.18.0, )"
+            "version": "[1.22.0, )"
           },
           "OpenTelemetry.Extensions.Hosting": {
             "target": "Package",
-            "version": "[1.18.0, )"
+            "version": "[1.22.0, )"
           },
           "OpenTelemetry.Instrumentation.AspNetCore": {
             "target": "Package",
-            "version": "[1.18.0, )"
+            "version": "[1.22.0, )"
           },
           "OpenTelemetry.Instrumentation.Http": {
             "target": "Package",
-            "version": "[1.18.0, )"
+            "version": "[1.22.0, )"
           },
           "OpenTelemetry.Instrumentation.Runtime": {
             "target": "Package",
-            "version": "[1.18.0, )"
+            "version": "[1.22.0, )"
           }
         },
         "imports": [

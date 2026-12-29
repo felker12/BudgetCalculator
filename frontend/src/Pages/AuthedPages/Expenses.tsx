@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { type UserRecord } from "../../Data/UserInfo.ts";
 import Modal, { type ModalProps } from "../../Components/Ui/Modal.tsx";
 import TextInput from "../../Components/Ui/TextInput";
-import { type Expense } from "../../Data/Expense";
+import { type Expense, expenseCategoryGroups } from "../../Data/Expense";
 
 const getUser = async () => {
   const token = localStorage.getItem("token");
@@ -58,7 +58,7 @@ const Expenses = () => {
     };
 
     void loadUser();
-  }, [id]);
+  }, [id, addExpenseOpen]);
 
   if (id === null) return <span>Please log in.</span>;
   if (error) return <span>{error}</span>;
@@ -79,9 +79,7 @@ const Expenses = () => {
         monthlyOccurrences: Number(formData.get("monthlyOccurrences")),
       };
 
-      const result = await addExpense(data);
-
-      console.log("result: " + result); //TODO
+      await addExpense(data);
     };
 
     const props: ModalProps = {
@@ -92,12 +90,26 @@ const Expenses = () => {
         <form onSubmit={handleAddExpenseSubmit}>
           <div className="p-3">
             <TextInput label="Name" name="name" required className="mb-2" />
-            <TextInput
-              label="Category"
+            <select
               name="category"
               required
-              className="mb-2"
-            />
+              defaultValue=""
+              className="bg-slate-700 border-2 shadow-lg w-full text-gray-300"
+            >
+              <option value="" disabled className="text-gray-300">
+                Select a category
+              </option>
+
+              {expenseCategoryGroups.map((group) => (
+                <optgroup key={group.name} label={group.name}>
+                  {group.categories.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
             <TextInput
               label="Amount"
               name="amount"
@@ -128,14 +140,20 @@ const Expenses = () => {
   };
 
   return (
-    <div className="justify-center flex flex-col">
-      <span>{user.firstName}</span>
-      <span>{user.lastName}</span>
-      <span>{user.email}</span>
-      <span>{user.yearlyIncome}</span>
+    <div
+      className="justify-center flex flex-col 
+      border-2 border-gray-900 max-w-xl 
+      mx-auto mt-28 p-4 rounded-2xl 
+      shadow-gray-950 shadow-lg
+      bg-slate-700/80"
+    >
+      <span>First Name: {user.firstName}</span>
+      <span>Last Name: {user.lastName}</span>
+      <span>Email: {user.email}</span>
+      <span>yearly income after tax: {user.yearlyIncome}</span>
 
       <div className="justify-center flex flex-col">
-        <span>Expenses: </span>
+        <span className="mt-4">Expenses: </span>
 
         {user.expenses.length === 0 ? (
           <span>No expenses. </span>
@@ -153,7 +171,7 @@ const Expenses = () => {
         onClick={() => setAddExpenseOpen(true)}
         className="bg-slate-600 text-slate-300 py-2 px-4 rounded-md 
           hover:bg-slate-400 hover:text-black 
-          transition-colors max-w-40 mt-2 mb-2"
+          transition-colors max-w-40 mt-6 mb-2"
       >
         Add Expense
       </button>
