@@ -105,15 +105,9 @@ api.MapGet("get-user", [Authorize] (
     if (record is null)
         return Results.NotFound();
 
-    return Results.Ok(new
-    {
-        Id = userId,
-        record.FirstName,
-        record.LastName,
-        record.Email,
-        record.YearlyIncome,
-        record.Expenses
-    });
+    var userExpenseInfo = UserRecordConvertor.Convert(record);
+
+    return Results.Ok(userExpenseInfo);
 })
 .WithName("GetUser");
 
@@ -122,19 +116,12 @@ api.MapPost("add-expense", [Authorize] async (
     UserCommands commands,
     Expense expense) =>
 {
-    Console.WriteLine("add expense endpoint reached");
-
     var userIdClaim = user.FindFirstValue(
         ClaimTypes.NameIdentifier
     );
 
     if (!Guid.TryParse(userIdClaim, out var userId))
         return Results.Unauthorized();
-
-    Console.WriteLine($"Name: {expense.Name}");
-    Console.WriteLine($"Category: {expense.Category}");
-    Console.WriteLine($"Amount: {expense.Amount}");
-    Console.WriteLine($"Occurrences: {expense.MonthlyOccurrences}");
 
     commands.AddUserExpense(userId, expense);
 

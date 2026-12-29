@@ -1,4 +1,5 @@
 ﻿using BudgetCalculator.Server.Data.Records;
+using BudgetCalculator.Server.Helpers;
 using BudgetCalculator.Server.Security;
 
 namespace BudgetCalculator.Server.Data.Converter
@@ -19,6 +20,44 @@ namespace BudgetCalculator.Server.Data.Converter
                 PasswordHash = hash,
                 PasswordSalt = salt,
                 YearlyIncome = record.YearlyIncome,
+            };
+        }
+
+        public static UserExpenseInfo Convert(UserInfo info)
+        {
+            decimal monthlyIncome = info.YearlyIncome / 12;
+            decimal totalMonthlyExpenses = IncomeCalculator.GetTotalExpenses(info.Expenses);
+            decimal remainingMontlyIncome = monthlyIncome - totalMonthlyExpenses;
+
+            return new()
+            {
+                FirstName = info.FirstName,
+                LastName = info.LastName,
+                Email = info.Email,
+                YearlyIncome = info.YearlyIncome,
+                Expenses = info.Expenses,
+                MonthlyIncome = monthlyIncome,
+                TotalMonthlyExpenses = totalMonthlyExpenses,
+                RemainingMonthlyIncome = remainingMontlyIncome,
+            };
+        }
+
+        public static UserExpenseInfo Convert(UserRecord info)
+        {
+            decimal monthlyIncome = info.YearlyIncome / 12;
+            decimal totalMonthlyExpenses = IncomeCalculator.GetTotalExpenses(info.Expenses);
+            decimal remainingMontlyIncome = monthlyIncome - totalMonthlyExpenses;
+
+            return new()
+            {
+                FirstName = info.FirstName,
+                LastName = info.LastName,
+                Email = info.Email,
+                YearlyIncome = info.YearlyIncome,
+                Expenses = info.Expenses,
+                MonthlyIncome = monthlyIncome,
+                TotalMonthlyExpenses = totalMonthlyExpenses,
+                RemainingMonthlyIncome = remainingMontlyIncome,
             };
         }
     }

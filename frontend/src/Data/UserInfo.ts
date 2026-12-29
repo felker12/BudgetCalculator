@@ -17,3 +17,14 @@ export interface UserRecord {
   yearlyIncome: number;
   expenses: Expense[];
 }
+
+export interface UserExpenseInfo {
+  firstName: string;
+  lastName: string;
+  email: string;
+  yearlyIncome: number;
+  expenses: Expense[];
+  monthlyIncome: number;
+  totalMonthlyExpenses: number;
+  remainingMonthlyIncome: number;
+}

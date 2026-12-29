@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type UserRecord } from "../../Data/UserInfo.ts";
+import { type UserExpenseInfo } from "../../Data/UserInfo.ts";
 import Modal, { type ModalProps } from "../../Components/Ui/Modal.tsx";
 import TextInput from "../../Components/Ui/TextInput";
 import { type Expense, expenseCategoryGroups } from "../../Data/Expense";
@@ -42,7 +42,7 @@ const addExpense = async (payload: Expense): Promise<string> => {
 
 const Expenses = () => {
   const id = localStorage.getItem("id");
-  const [user, setUser] = useState<UserRecord | null>(null);
+  const [user, setUser] = useState<UserExpenseInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [addExpenseOpen, setAddExpenseOpen] = useState(false);
 
@@ -147,13 +147,16 @@ const Expenses = () => {
       shadow-gray-950 shadow-lg
       bg-slate-700/80"
     >
-      <span>First Name: {user.firstName}</span>
-      <span>Last Name: {user.lastName}</span>
-      <span>Email: {user.email}</span>
-      <span>yearly income after tax: {user.yearlyIncome}</span>
-
       <div className="justify-center flex flex-col">
-        <span className="mt-4">Expenses: </span>
+        <h2 className="text-lg font-bold mb-1">User Info</h2>
+        <span>First Name: {user.firstName}</span>
+        <span>Last Name: {user.lastName}</span>
+        <span>Email: {user.email}</span>
+        <span>Yearly income (after tax): {user.yearlyIncome}</span>
+      </div>
+
+      <div className="justify-center flex flex-col mt-4">
+        <h3 className="text-lg font-bold mb-1">Expenses: </h3>
 
         {user.expenses.length === 0 ? (
           <span>No expenses. </span>
@@ -167,6 +170,16 @@ const Expenses = () => {
           </ul>
         )}
       </div>
+
+      <div className="mt-4 justify-center flex flex-col">
+        <h4 className="text-lg font-bold mb-1">Expense Information</h4>
+        <span>Monthly Income (after tax): ${user.monthlyIncome}</span>
+        <span>Total Monthly Expenses: ${user.totalMonthlyExpenses}</span>
+        <span className="mt-2 font-semibold">
+          Remaining Montly Income: ${user.remainingMonthlyIncome}
+        </span>
+      </div>
+
       <button
         onClick={() => setAddExpenseOpen(true)}
         className="bg-slate-600 text-slate-300 py-2 px-4 rounded-md 
