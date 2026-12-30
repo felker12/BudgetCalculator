@@ -129,6 +129,24 @@ api.MapPost("add-expense", [Authorize] async (
 })
 .WithName("AddExpense");
 
+api.MapPost("remove-expense", [Authorize] async (
+    ClaimsPrincipal user,
+    UserCommands commands,
+    Expense expense) =>
+{
+    var userIdClaim = user.FindFirstValue(
+        ClaimTypes.NameIdentifier
+    );
+
+    if (!Guid.TryParse(userIdClaim, out var userId))
+        return Results.Unauthorized();
+
+    commands.RemoveUserExpense(userId, expense.Id);
+
+    return Results.Ok();
+})
+.WithName("RemoveExpense");
+
 api.MapPost("check-login", (
     LoginRequest data, 
     LoginService login, 

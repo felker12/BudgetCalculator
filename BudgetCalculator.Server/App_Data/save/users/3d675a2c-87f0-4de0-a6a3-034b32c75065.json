@@ -11,28 +11,42 @@
       "category": "Mortgage",
       "amount": 1600,
       "monthlyOccurrences": 1,
-      "id": "00000000-0000-0000-0000-000000000000"
+      "id": "00000000-0000-0000-0000-000000000001"
     },
     {
       "name": "Electricity",
       "category": "Utilities",
       "amount": 300,
       "monthlyOccurrences": 1,
-      "id": "00000000-0000-0000-0000-000000000000"
+      "id": "00000000-0000-0000-0000-000000000002"
     },
     {
       "name": "Water",
       "category": "Water",
       "amount": 160,
       "monthlyOccurrences": 1,
-      "id": "00000000-0000-0000-0000-000000000000"
+      "id": "00000000-0000-0000-0000-000000000003"
     },
     {
       "name": "Internet",
       "category": "Internet",
       "amount": 80,
       "monthlyOccurrences": 1,
-      "id": "00000000-0000-0000-0000-000000000000"
+      "id": "00000000-0000-0000-0000-000000000004"
+    },
+    {
+      "name": "Phone Bill",
+      "category": "Phone",
+      "amount": 160,
+      "monthlyOccurrences": 1,
+      "id": "00000000-0000-0000-0000-000000000006"
+    },
+    {
+      "name": "Car Insurance ",
+      "category": "Car Insurance",
+      "amount": 160,
+      "monthlyOccurrences": 1,
+      "id": "00000000-0000-0000-0000-000000000007"
     }
   ],
   "id": "3d675a2c-87f0-4de0-a6a3-034b32c75065"

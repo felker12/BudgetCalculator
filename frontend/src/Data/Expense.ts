@@ -265,8 +265,11 @@ export const getExpenseCategoryGroup = (category: ExpenseCategory): string => {
 };
 
 export interface Expense {
+  id: string;
   name: string;
   category: ExpenseCategory;
   amount: number;
   monthlyOccurrences: number;
 }
+
+export type NewExpense = Omit<Expense, "id">;
