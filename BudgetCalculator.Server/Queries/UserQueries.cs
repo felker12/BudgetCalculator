@@ -15,18 +15,11 @@ public class UserQueries(IWebHostEnvironment env)
 
     public string GetUserSavePathById(Guid userId)
     {
-        string fileLocation = GetUserSaveDirectory();
+        string directory = GetUserSaveDirectory();
 
-        if (Directory.Exists(fileLocation) is false)
-            Directory.CreateDirectory(fileLocation);
+        Directory.CreateDirectory(directory);
 
-        string path =
-            Path.Combine(
-                fileLocation,
-                userId + ".json"
-            );
-
-        return path;
+        return Path.Combine(directory, $"{userId}.json");
     }
 
     public T? GetByID<T>(Guid id) where T: class

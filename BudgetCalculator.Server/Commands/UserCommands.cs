@@ -20,46 +20,27 @@ public class UserCommands(UserQueries queries)
 
     public bool AddUserExpense(Guid userId, Expense expense)
     {
-        string path = queries.GetUserSavePathById(userId);
-
-        if (!File.Exists(path))
-            return false;
-
-        var user = JsonSerialization.Deserialize<UserInfo>(path);
+        var user = queries.GetByID<UserInfo>(userId);
 
         if (user is null)
             return false;
 
         expense.Id = Guid.NewGuid();
-
         user.Expenses.Add(expense);
 
-        return WriteUser(user, path);
+        return WriteUser(user);
     }
 
     public bool RemoveUserExpense(Guid userId, Guid expenseId)
     {
-        string path = queries.GetUserSavePathById(userId);
-
-        if (!File.Exists(path))
-            return false;
-
-        var user = JsonSerialization.Deserialize<UserInfo>(path);
+        var user = queries.GetByID<UserInfo>(userId);
 
         if (user is null)
             return false;
 
-        var expense = user.Expenses.FirstOrDefault(e => e.Id.Equals(expenseId));
-
-        if (expense is null)
+        if (user.Expenses.RemoveAll(e => e.Id == expenseId) == 0)
             return false;
 
-        Console.WriteLine($"Expense Id: {expenseId}, users expense Id: {user}");
-
-        user.Expenses.Remove(expense);
-
-        WriteUser(user);
-
-        return false;
+        return WriteUser(user);
     }
 }
