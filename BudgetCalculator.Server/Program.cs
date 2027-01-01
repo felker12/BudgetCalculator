@@ -3,6 +3,7 @@ using BudgetCalculator.Server.Commands;
 using BudgetCalculator.Server.Data;
 using BudgetCalculator.Server.Data.Converter;
 using BudgetCalculator.Server.Data.Records;
+using BudgetCalculator.Server.Helpers;
 using BudgetCalculator.Server.Queries;
 using BudgetCalculator.Server.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -147,6 +148,30 @@ api.MapPost("remove-expense", [Authorize] async (
 })
 .WithName("RemoveExpense");
 
+api.MapGet("get-user-expenses-by-category", [Authorize] (
+    ClaimsPrincipal user,
+    UserQueries queries) =>
+{
+    var userIdClaim = user.FindFirstValue(
+        ClaimTypes.NameIdentifier
+    );
+
+    if (!Guid.TryParse(userIdClaim, out var userId))
+        return Results.Unauthorized();
+
+    var record = queries.GetByID<UserInfo>(userId);
+
+    if (record is null)
+        return Results.NotFound();
+
+    var categoryTotals = IncomeCalculator.GetTotalExpensesByCategory(record.Expenses);
+
+    return Results.Ok(categoryTotals.Select(category =>
+        new CategoryTotal(category.Key, category.Value)
+    ));
+})
+.WithName("GetUserExpensesByCategory");
+
 api.MapPost("check-login", (
     LoginRequest data, 
     LoginService login, 
@@ -185,3 +210,5 @@ app.MapDefaultEndpoints();
 app.UseFileServer();
 
 app.Run();
+
+public record CategoryTotal(string Name, decimal Value);

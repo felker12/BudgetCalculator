@@ -1,12 +1,39 @@
-import { PieChart, Pie, Tooltip } from "recharts";
+import { useEffect, useState } from "react";
+import PieChart, { type PieChartData } from "../../Components/Charts/PieChart";
 
-const data = [
-  { name: "Housing", value: 1200, fill: "#0088FE" },
-  { name: "Food", value: 500, fill: "#00C49F" },
-  { name: "Transport", value: 300, fill: "#FFBB28" },
-];
+const getUserExpensesByCategory = async () => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch("/api/get-user-expenses-by-category", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+
+  return response.json();
+};
 
 const ExpensesBreakdown = () => {
+  const id = localStorage.getItem("id");
+  const [expenseData, setExpenseData] = useState<PieChartData[]>([]);
+
+  const loadEpenseData = async () => {
+    try {
+      setExpenseData(await getUserExpensesByCategory());
+    } catch {}
+  };
+
+  useEffect(() => {
+    if (id === null) return;
+
+    void loadEpenseData();
+  }, [id]);
+
   return (
     <div
       className="border-2 border-gray-900 w-8xl max-w-3/4
@@ -14,16 +41,7 @@ const ExpensesBreakdown = () => {
       shadow-gray-950 shadow-lg
       bg-slate-700/80 min-h-96 h-[70dvh]"
     >
-      <PieChart width={320} height={320}>
-        <Pie
-          data={data}
-          dataKey="value"
-          nameKey="name"
-          outerRadius={110}
-          label
-        />
-        <Tooltip />
-      </PieChart>
+      <PieChart data={expenseData} />
     </div>
   );
 };
