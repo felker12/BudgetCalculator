@@ -7,6 +7,7 @@ import App from "./App.tsx";
 import Login from "./Pages/Login.tsx";
 import NewUser from "./Pages/NewUser.tsx";
 import Expenses from "./Pages/AuthedPages/Expenses.tsx";
+import ExpensesBreakdown from "./Pages/AuthedPages/ExpensesBreakdown.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,6 +18,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/new-user" element={<NewUser />} />
           <Route path="/login" element={<Login />} />
           <Route path="/expenses" element={<Expenses />} />
+          <Route path="/expense-breakdown" element={<ExpensesBreakdown />} />
         </Route>
       </Routes>
     </BrowserRouter>

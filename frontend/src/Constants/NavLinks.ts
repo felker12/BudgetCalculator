@@ -15,6 +15,7 @@ export const Links: LinkItem[] = [
 
 export const AuthedLinks: LinkItem[] = [
   { name: "Expenses", path: "/expenses" },
+  { name: "Expense Breakdown", path: "/expense-breakdown" },
 ];
 
 export const CombinedLinks: LinkItem[] = [...Links, ...AuthedLinks];
