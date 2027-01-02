@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import PieChart, { type PieChartData } from "../../Components/Charts/PieChart";
+import { type ChartData } from "../../Components/Charts/ChartData";
+import PieChart from "../../Components/Charts/PieChart";
+import BarChart from "../../Components/Charts/BarChart";
 
 const getUserExpensesByCategory = async () => {
   const token = localStorage.getItem("token");
@@ -20,7 +22,7 @@ const getUserExpensesByCategory = async () => {
 
 const ExpensesBreakdown = () => {
   const id = localStorage.getItem("id");
-  const [expenseData, setExpenseData] = useState<PieChartData[]>([]);
+  const [expenseData, setExpenseData] = useState<ChartData[]>([]);
 
   const loadEpenseData = async () => {
     try {
@@ -39,9 +41,11 @@ const ExpensesBreakdown = () => {
       className="border-2 border-gray-900 w-8xl max-w-3/4
       mx-auto mt-28 p-4 rounded-2xl
       shadow-gray-950 shadow-lg
-      bg-slate-700/80 min-h-96 h-[70dvh]"
+      bg-slate-700/80 min-h-96 h-[70dvh]
+      flex gap-4"
     >
       <PieChart data={expenseData} />
+      <BarChart data={expenseData} />
     </div>
   );
 };

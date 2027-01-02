@@ -1,4 +1,5 @@
 import { PieChart as Chart, Pie, Tooltip, Legend } from "recharts";
+import { type ChartProps, CHART_COLORS as COLORS } from "./ChartData";
 
 const RADIAN = Math.PI / 180;
 
@@ -29,29 +30,7 @@ const renderInnerPercent = ({
   );
 };
 
-const COLORS = [
-  "#5c8ee6",
-  "#39b894",
-  "#af80d5",
-  "#e87785",
-  "#D62728",
-  "#0072B2",
-  "#e5a84b",
-  "#7F7F7F",
-  "#2CA02C",
-  "#8C564B",
-];
-
-export type PieChartData = {
-  name: string;
-  value: number;
-};
-
-export type PieChartProps = {
-  data: PieChartData[];
-};
-
-const PieChart = ({ data }: PieChartProps) => {
+const PieChart = ({ data }: ChartProps) => {
   const chartData = data.map((item, index) => ({
     ...item,
     fill: COLORS[index % COLORS.length],
@@ -69,7 +48,7 @@ const PieChart = ({ data }: PieChartProps) => {
       />
       <Tooltip />
       <Legend
-        verticalAlign="bottom"
+        position="bottom"
         iconType="circle"
         wrapperStyle={{ paddingTop: "12px" }}
       />
